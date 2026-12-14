@@ -72,8 +72,8 @@ h1 em{font:italic 400 .45em var(--serif);color:#f0d98c}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;padding:34px 30px}
 .event h3{font-family:var(--upright);text-transform:uppercase;letter-spacing:.1em;font-size:1.9rem;margin-bottom:.5em}
 .lettering{display:block;background:currentColor;margin:.9em auto .35em;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.lettering.venue{--m:url(assets/venue.png);width:120px;height:27px}
-.lettering.time{--m:url(assets/time.png);width:70px;height:33px}
+.lettering.venue{--m:url(assets/venue.png);width:120px;height:26px}
+.lettering.time{--m:url(assets/time.png);width:70px;height:32px}
 .mono{display:block;width:72px;height:80px;margin:0 auto 18px;background:#7d1a24;-webkit-mask:url(assets/monogram.png) center/contain no-repeat;mask:url(assets/monogram.png) center/contain no-repeat}
 footer .mono{background:#f6e7b0;width:54px;height:60px;margin-bottom:10px}
 .event p{font-size:1.08rem;margin:0}
