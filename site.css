@@ -110,3 +110,16 @@ button,input,select,textarea{font-family:inherit}
 /* RSVP section: dark green texture, no garden overlay */
 .rsvp-section{background:var(--green) url(art/green-texture.jpg) center/cover no-repeat}
 .rsvp-section:before{content:none}
+/* Dress code */
+.dress-section{background:var(--cream);padding:95px 6% 100px;text-align:center}
+.dress-heading h2{margin:22px 0 0;font-size:clamp(2.6rem,4.5vw,3.6rem)}
+.dress-heading .eyebrow{color:#7d7049}
+.dress-heading .ornament{justify-content:center}
+.dress-groups{display:grid;grid-template-columns:1fr 1fr;gap:70px 7%;max-width:1150px;margin:26px auto 0}
+.dress-group h3{font-size:2rem;margin:0 0 8px}
+.dress-group p{font-family:var(--serif);font-size:1.3rem;line-height:1.45;margin:0 0 30px}
+.dress-group p span{color:#64664b;font-size:1.1rem}
+.dress-looks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dress-looks figure{margin:0;position:relative}
+.dress-looks img{display:block;width:100%;aspect-ratio:3/5;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 0 0;box-shadow:0 12px 26px #12271e2e}
+@media (max-width:800px){.dress-section{padding:65px 20px 70px}.dress-groups{grid-template-columns:1fr;gap:55px}.dress-looks{gap:10px}}
