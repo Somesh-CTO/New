@@ -29,9 +29,14 @@
 .names em,.names .ampersand,.invitation-names em,.footer-names em{font-family:var(--serif)}
 .names{line-height:1}
 @media (max-width:700px){.invitation-names{font-size:3.3rem}.footer-names{font-size:2.7rem}}
-/* "and" between the names, in Goudy Bookletter 1911 */
-@font-face{font-family:"Goudy Bookletter 1911";src:url(fonts/goudy-bookletter-1911.ttf) format("truetype");font-display:swap}
-.names .ampersand,.invitation-names em,.footer-names em{font-family:"Goudy Bookletter 1911",var(--serif);font-style:normal;letter-spacing:0}
-.names .ampersand{font-size:.3em;margin:0 0 0 .5em}
-.invitation-names em,.footer-names em{font-size:.42em;margin:0 .25em;vertical-align:.25em}
-@media (max-width:700px){.names .ampersand{font-size:.3em;margin:0 .45em;vertical-align:.3em}}
+/* Names stacked as in the printed invitation: jisha / and (with its tail) / razi */
+.lockup{display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;position:relative;line-height:1;text-transform:lowercase;padding:0 .38em;margin-inline:auto}
+.lockup>.ln{display:block;margin:0;line-height:1;white-space:nowrap}
+.lockup>.ln:last-child{margin:.674em 0 0;display:block}
+.lockup>.and-swash{position:absolute;left:50%;top:.475em;width:2.655em;aspect-ratio:1154/750;transform:translateX(calc(-50% - .04em));background:currentColor;pointer-events:none;
+  -webkit-mask:url(art/and-swash.png) center/100% 100% no-repeat;mask:url(art/and-swash.png) center/100% 100% no-repeat}
+.names.lockup{margin-inline:0;padding-left:.3em}
+.invitation-names.lockup{margin-top:10px;margin-bottom:34px}
+.footer-names.lockup{margin-bottom:8px}
+@media (max-width:700px){.names.lockup{margin-inline:auto;padding:0 .38em;font-size:5.2rem}.invitation-names.lockup{font-size:4.2rem}.footer-names.lockup{font-size:3.4rem}}
+@media (min-width:701px){.names.lockup{font-size:clamp(5.2rem,9vw,9rem)}}
