@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<meta name="description" content="You are invited — please RSVP.">
+<meta name="theme-color" content="#1f4a45">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Yatra+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Reusable artwork -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/>
+    </filter>
+    <g id="bloom">
+      <g class="petal">
+        <ellipse cx="0" cy="-7" rx="4.2" ry="6.5"/>
+        <ellipse cx="0" cy="-7" rx="4.2" ry="6.5" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-7" rx="4.2" ry="6.5" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-7" rx="4.2" ry="6.5" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-7" rx="4.2" ry="6.5" transform="rotate(288)"/>
+      </g>
+      <circle r="3" class="heart"/>
+    </g>
+    <path id="leaf" d="M0 0 C6 -5 14 -5 20 0 C14 5 6 5 0 0Z"/>
+    <symbol id="sprig" viewBox="0 0 120 260">
+      <path class="stem" d="M60 258 C52 200 72 160 58 110 C50 80 62 50 60 16 M59 190 C40 176 30 168 22 150 M61 150 C80 138 90 126 96 108 M57 104 C42 92 34 80 30 62 M60 70 C74 60 82 50 86 36"/>
+      <g class="leaf">
+        <use href="#leaf" transform="translate(58 222) rotate(-150) scale(1.1)"/>
+        <use href="#leaf" transform="translate(60 214) rotate(-28) scale(1.1)"/>
+        <use href="#leaf" transform="translate(40 174) rotate(-160) scale(.8)"/>
+        <use href="#leaf" transform="translate(78 138) rotate(-20) scale(.8)"/>
+        <use href="#leaf" transform="translate(58 128) rotate(-155)"/>
+        <use href="#leaf" transform="translate(60 86) rotate(-25) scale(.9)"/>
+        <use href="#leaf" transform="translate(42 90) rotate(-165) scale(.7)"/>
+        <use href="#leaf" transform="translate(60 44) rotate(-150) scale(.7)"/>
+      </g>
+      <use href="#bloom" transform="translate(22 148) scale(1.25)"/>
+      <use href="#bloom" transform="translate(96 106) scale(1.15)"/>
+      <use href="#bloom" transform="translate(30 60)"/>
+      <use href="#bloom" transform="translate(86 34) scale(.9)"/>
+      <use href="#bloom" transform="translate(60 14) scale(1.1)"/>
+    </symbol>
+    <symbol id="iris" viewBox="0 0 120 200">
+      <g class="leaf">
+        <path d="M58 200 C40 150 30 110 14 70 C36 104 52 150 62 200Z"/>
+        <path d="M60 200 C62 140 70 90 92 50 C82 100 74 150 66 200Z"/>
+        <path d="M56 200 C50 150 50 100 44 40 C58 96 62 150 64 200Z"/>
+        <path d="M62 200 C76 160 92 130 112 104 C96 138 82 168 68 200Z"/>
+      </g>
+      <path class="stem" d="M60 200 C60 140 64 90 70 40 M58 200 C50 150 36 100 30 66"/>
+      <g class="tulip">
+        <path d="M70 42 C58 30 60 14 70 4 C80 14 82 30 70 42Z"/>
+        <path d="M70 42 C56 38 50 26 52 14 C62 20 68 30 70 42Z"/>
+        <path d="M70 42 C84 38 90 26 88 14 C78 20 72 30 70 42Z"/>
+        <path d="M30 68 C20 58 22 44 30 36 C38 44 40 58 30 68Z"/>
+        <path d="M30 68 C18 64 14 54 16 44 C24 50 28 58 30 68Z"/>
+        <path d="M30 68 C42 64 46 54 44 44 C36 50 32 58 30 68Z"/>
+      </g>
+    </symbol>
+    <symbol id="bird" viewBox="0 0 80 50">
+      <path class="bird-body" d="M8 30 C14 16 34 12 48 20 C54 14 64 14 66 22 L76 24 L66 27 C62 38 44 44 30 38 L6 46 Z"/>
+      <path class="bird-wing" d="M22 26 C32 18 44 22 50 30 C40 36 28 34 22 26Z"/>
+      <circle cx="62" cy="21" r="1.4" fill="#1a1a1a"/>
+    </symbol>
+    <symbol id="rosette" viewBox="-12 -12 24 24">
+      <g fill="currentColor">
+        <ellipse rx="2.6" ry="9"/><ellipse rx="2.6" ry="9" transform="rotate(45)"/>
+        <ellipse rx="2.6" ry="9" transform="rotate(90)"/><ellipse rx="2.6" ry="9" transform="rotate(135)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <!-- ═════ Cover ═════ -->
+  <section class="cover" id="cover">
+    <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+    <div class="garden" aria-hidden="true">
+      <svg class="p iris  a"><use href="#iris"/></svg>
+      <svg class="p sprig b"><use href="#sprig"/></svg>
+      <svg class="p sprig c"><use href="#sprig"/></svg>
+      <svg class="p iris  d"><use href="#iris"/></svg>
+      <svg class="p sprig e"><use href="#sprig"/></svg>
+      <svg class="p sprig f"><use href="#sprig"/></svg>
+      <svg class="p sprig g"><use href="#sprig"/></svg>
+      <svg class="p sprig h"><use href="#sprig"/></svg>
+      <svg class="p bird  i"><use href="#bird"/></svg>
+      <svg class="p bird  j"><use href="#bird"/></svg>
+    </div>
+
+    <div class="arch-wrap">
+      <svg class="arch" viewBox="0 0 300 430" role="img" aria-label="The couple">
+        <defs>
+          <clipPath id="archClip"><path d="M3 427 V140 H40 V120 A110 110 0 0 1 260 120 V140 H297 V427 Z"/></clipPath>
+          <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#55632f"/><stop offset="1" stop-color="#6f7a3f"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#archClip)">
+          <rect width="300" height="430" fill="url(#archFill)"/>
+          <rect width="300" height="430" filter="url(#grain)" opacity=".5"/>
+          <g class="arch-placeholder">
+            <use href="#sprig" x="-10" y="190" width="110" height="240" class="ghost"/>
+            <use href="#sprig" x="200" y="190" width="110" height="240" class="ghost"/>
+            <text id="monogram" x="150" y="262" text-anchor="middle"></text>
+          </g>
+          <image id="coverPhoto" width="300" height="430" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+        <path class="arch-line" d="M3 427 V140 H40 V120 A110 110 0 0 1 260 120 V140 H297 V427 Z"/>
+      </svg>
+    </div>
+
+    <div class="cover-text">
+      <p class="eyebrow">You are invited</p>
+      <h1><span data-f="bride"></span> <em>and</em> <span data-f="groom"></span></h1>
+      <p class="cover-date" data-f="dateLong"></p>
+      <a class="btn" href="#rsvp">RSVP</a>
+    </div>
+    <a class="scroll" href="#details" aria-label="Scroll to details">⌄</a>
+  </section>
+
+  <div class="frieze" aria-hidden="true"></div>
+
+  <!-- ═════ Details ═════ -->
+  <section class="details" id="details">
+    <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+    <svg class="damask l" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="damask r" aria-hidden="true"><use href="#sprig"/></svg>
+
+    <div class="inner reveal">
+      <p class="host" data-f="hostLine"></p>
+      <p class="small" data-f="inviteLine"></p>
+
+      <h2 class="names">
+        <span data-f="bride"></span>
+        <em>and</em>
+        <span data-f="groom"></span>
+      </h2>
+      <p class="family" data-f="brideFamily"></p>
+      <p class="family" data-f="groomFamily"></p>
+
+      <div class="rule"><svg><use href="#rosette"/></svg><i></i><svg><use href="#rosette"/></svg></div>
+
+      <h3>Venue</h3>
+      <p class="big" data-f="venueName"></p>
+      <a class="link" id="mapsLink" target="_blank" rel="noopener">View on map</a>
+
+      <h3>Time</h3>
+      <p class="big" data-f="dateOn"></p>
+      <p class="small" data-f="timeText"></p>
+
+      <div class="countdown" id="countdown" aria-live="off">
+        <div><b id="cd-d">0</b><span>days</span></div>
+        <div><b id="cd-h">0</b><span>hours</span></div>
+        <div><b id="cd-m">0</b><span>minutes</span></div>
+        <div><b id="cd-s">0</b><span>seconds</span></div>
+      </div>
+
+      <p class="quote" data-f="quote"></p>
+      <p class="small" data-f="regards"></p>
+    </div>
+  </section>
+
+  <div class="frieze" aria-hidden="true"></div>
+
+  <!-- ═════ RSVP ═════ -->
+  <section class="rsvp" id="rsvp">
+    <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+    <div class="card reveal">
+      <h2>RSVP</h2>
+      <p class="small" data-f="rsvpBy"></p>
+
+      <form id="rsvpForm" novalidate>
+        <label>Your name
+          <input name="name" type="text" autocomplete="name" required>
+        </label>
+        <label>Phone <span class="opt">(optional)</span>
+          <input name="phone" type="tel" autocomplete="tel">
+        </label>
+
+        <fieldset>
+          <legend>Will you be joining us?</legend>
+          <div class="choice">
+            <label><input type="radio" name="attending" value="Yes" required checked><span>Joyfully accept</span></label>
+            <label><input type="radio" name="attending" value="No"><span>Regretfully decline</span></label>
+          </div>
+        </fieldset>
+
+        <label id="guestsRow">Number of guests
+          <select name="guests">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
+          </select>
+        </label>
+        <label>A note for the couple <span class="opt">(optional)</span>
+          <textarea name="message" rows="3"></textarea>
+        </label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+
+        <button class="btn solid" type="submit">Send reply</button>
+        <p class="status" id="status" role="status"></p>
+      </form>
+
+      <div class="thanks" id="thanks" hidden>
+        <svg><use href="#rosette"/></svg>
+        <h3>Thank you</h3>
+        <p id="thanksMsg"></p>
+      </div>
+    </div>
+    <footer><span data-f="bride"></span> &amp; <span data-f="groom"></span></footer>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
