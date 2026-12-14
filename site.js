@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var WHATSAPP = "919020452927";              // host's number, country code first, digits only
-  var SHEET_URL = "";                         // Google Apps Script web-app URL; when set, replies are saved to the Google Sheet instead of WhatsApp
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbwgzyePaNB5VrWQQSQIQWaXPcv1q90tUgGRJDj4ZJ__c5UFuOWY1STKxEQdjnCxKt0E/exec";                         // Google Apps Script web-app URL; when set, replies are saved to the Google Sheet instead of WhatsApp
   var WEDDING = Date.parse("2027-01-17T17:00:00+05:30");
   var root = document.documentElement;
   var $ = function (s) { return document.querySelector(s); };
