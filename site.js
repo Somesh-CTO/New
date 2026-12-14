@@ -60,6 +60,27 @@
   dialog.addEventListener("click", function (e) { if (e.target === dialog) closeDialog(); });
   $(".dialog-close").addEventListener("click", closeDialog);
 
+  // Couple photo gallery: swipe, arrows, and a gentle auto-advance while it is on screen
+  var track = $("#gallery-track"), photos = track.querySelectorAll(".photo"), dots = $("#gallery-dots"), cur = 0, seen = false, touched = 0;
+  photos.forEach(function () { dots.appendChild(document.createElement("i")); });
+  function mark() {
+    var mid = track.scrollLeft + track.clientWidth / 2, best = 0, d = Infinity;
+    photos.forEach(function (p, i) { var x = Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid); if (x < d) { d = x; best = i; } });
+    cur = best;
+    photos.forEach(function (p, i) { p.classList.toggle("current", i === cur); dots.children[i].classList.toggle("on", i === cur); });
+  }
+  function go(i) {
+    var p = photos[(i + photos.length) % photos.length];
+    track.scrollTo({ left: p.offsetLeft + p.offsetWidth / 2 - track.clientWidth / 2, behavior: motion ? "smooth" : "auto" });
+  }
+  track.addEventListener("scroll", function () { requestAnimationFrame(mark); }, { passive: true });
+  ["pointerdown", "touchstart", "keydown", "wheel"].forEach(function (ev) { track.addEventListener(ev, function () { touched = Date.now(); }, { passive: true }); });
+  $(".gallery-arrow.prev").addEventListener("click", function () { touched = Date.now(); go(cur - 1); });
+  $(".gallery-arrow.next").addEventListener("click", function () { touched = Date.now(); go(cur + 1); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.5 }).observe(track);
+  setInterval(function () { if (motion && seen && Date.now() - touched > 6000) go(cur + 1); }, 3800);
+  window.addEventListener("resize", mark); mark();
+
   // RSVP → WhatsApp
   var form = $("#rsvp-form"), done = $("#rsvp-done"), countField = $("#count-field");
   function attending() { return form.elements.attendance.value === "yes"; }
