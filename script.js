@@ -144,9 +144,11 @@
   if (!W.rsvpEndpoint && W.whatsappNumber) send.textContent = "Reply on WhatsApp";
   form.addEventListener("change", function () { $("guestsRow").hidden = form.attending.value === "No"; });
 
-  function done(attending) {
+  function done(attending, viaWhatsApp) {
     form.hidden = true;
-    $("thanksMsg").textContent = attending
+    $("thanksMsg").textContent = viaWhatsApp
+      ? "WhatsApp has opened with your reply — please press send there to complete your RSVP."
+      : attending
       ? "Your reply has been received. We can't wait to celebrate with you!"
       : "Your reply has been received. You will be missed!";
     $("thanks").hidden = false;
@@ -192,7 +194,7 @@
         (attending ? "\nGuests: " + data.guests : "") +
         (data.message ? "\nNote: " + data.message : "");
       window.open("https://wa.me/" + W.whatsappNumber + "?text=" + encodeURIComponent(text), "_blank");
-      done(attending);
+      done(attending, true);
     } else {
       status.textContent = "RSVP isn't connected yet — set rsvpEndpoint or whatsappNumber in config.js.";
     }
