@@ -21,3 +21,5 @@
 .gallery-dots i{width:7px;height:7px;border-radius:50%;background:#bda56b;opacity:.35;transition:opacity .3s,transform .3s}
 .gallery-dots i.on{opacity:1;transform:scale(1.35)}
 @media (max-width:700px){.couple-section{padding:70px 0 60px}.gallery-arrow{display:none}.gallery-track{gap:16px}}
+.bismillah{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;font-size:2rem;line-height:1.9;letter-spacing:0;color:#7d7049;margin:0}
+@media (max-width:700px){.bismillah{font-size:1.65rem}}
