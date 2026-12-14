@@ -71,6 +71,32 @@
   strip.querySelectorAll("img").forEach(function (im) { im.loading = "eager"; });
   track.appendChild(strip);
 
+  // Background music: the button appears only if music/bgm.mp3 exists. Browsers do not allow sound before a tap,
+  // so the music starts with the guest's first tap on the page and the button plays / pauses it.
+  var musicBtn = $(".music-toggle"), MUSIC = "music/bgm.mp3", audio = null, fade = 0;
+  function setMusicUi(on) { musicBtn.classList.toggle("playing", on); musicBtn.setAttribute("aria-pressed", on); musicBtn.setAttribute("aria-label", on ? "Pause music" : "Play music"); }
+  function playMusic() {
+    audio.volume = 0;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { setMusicUi(false); });
+    clearInterval(fade);
+    fade = setInterval(function () { audio.volume = Math.min(0.7, audio.volume + 0.035); if (audio.volume >= 0.7) clearInterval(fade); }, 80);
+  }
+  function firstTap(e) {
+    document.removeEventListener("pointerdown", firstTap, true);
+    if (audio && audio.paused && !(e.target.closest && e.target.closest(".music-toggle"))) playMusic();
+  }
+  fetch(MUSIC, { method: "HEAD" }).then(function (r) {
+    if (!r.ok) return;
+    audio = new Audio(MUSIC); audio.loop = true; audio.preload = "auto";
+    audio.addEventListener("play", function () { setMusicUi(true); });
+    audio.addEventListener("pause", function () { setMusicUi(false); });
+    musicBtn.hidden = false;
+    musicBtn.addEventListener("click", function () { if (audio.paused) playMusic(); else { clearInterval(fade); audio.pause(); } });
+    document.addEventListener("pointerdown", firstTap, true);
+    document.addEventListener("visibilitychange", function () { if (document.hidden && !audio.paused) { audio.pause(); } });
+  }).catch(function () {});
+
   // RSVP → WhatsApp
   var form = $("#rsvp-form"), done = $("#rsvp-done"), countField = $("#count-field");
   function attending() { return form.elements.attendance.value === "yes"; }
