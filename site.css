@@ -29,3 +29,9 @@
 .names em,.names .ampersand,.invitation-names em,.footer-names em{font-family:var(--serif)}
 .names{line-height:1}
 @media (max-width:700px){.invitation-names{font-size:3.3rem}.footer-names{font-size:2.7rem}}
+/* "and" between the names, in Goudy Bookletter 1911 */
+@font-face{font-family:"Goudy Bookletter 1911";src:url(fonts/goudy-bookletter-1911.ttf) format("truetype");font-display:swap}
+.names .ampersand,.invitation-names em,.footer-names em{font-family:"Goudy Bookletter 1911",var(--serif);font-style:normal;letter-spacing:0}
+.names .ampersand{font-size:.3em;margin:0 0 0 .5em}
+.invitation-names em,.footer-names em{font-size:.42em;margin:0 .25em;vertical-align:.25em}
+@media (max-width:700px){.names .ampersand{font-size:.3em;margin:0 .45em;vertical-align:.3em}}
