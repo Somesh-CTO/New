@@ -14,14 +14,28 @@
   // Motion on/off and scroll parallax
   var saved = store.get("jr-motion");
   var motion = saved ? saved === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var toggle = $(".motion-toggle"), raf = 0, strips = document.querySelectorAll(".breaker-strip");
-  function onScroll() { raf = raf || requestAnimationFrame(function () { root.style.setProperty("--scroll", Math.min(window.scrollY, 1000)); strips.forEach(function (el) { el.style.backgroundPositionX = Math.round(window.scrollY * 0.35) + "px"; }); raf = 0; }); }
+  var toggle = $(".motion-toggle"), raf = 0, strips = document.querySelectorAll(".breaker-strip"), portrait = $(".cover-portrait");
+  // Scroll-linked motion eases towards the scroll position instead of jumping to it, and only moves GPU layers
+  var cur = window.scrollY, lastP = -1;
+  function frame() {
+    var target = window.scrollY, d = target - cur;
+    cur = Math.abs(d) < 0.3 ? target : cur + d * 0.14;
+    var p = Math.round(Math.min(cur, 1000));
+    if (p !== lastP) { lastP = p; portrait.style.setProperty("--scroll", p); }
+    strips.forEach(function (el) {
+      var tw = el.clientHeight * 638 / 96;
+      el.style.setProperty("--tw", tw + "px");
+      el.style.setProperty("--x", (((cur * 0.35) % tw) + tw) % tw + "px");
+    });
+    raf = cur === target ? 0 : requestAnimationFrame(frame);
+  }
+  function onScroll() { raf = raf || requestAnimationFrame(frame); }
   function applyMotion() {
     root.dataset.motion = motion ? "on" : "off";
     toggle.textContent = motion ? "Pause animation" : "Play animation";
     toggle.setAttribute("aria-pressed", !motion);
     window.removeEventListener("scroll", onScroll);
-    if (motion) window.addEventListener("scroll", onScroll, { passive: true });
+    if (motion) { window.addEventListener("scroll", onScroll, { passive: true }); onScroll(); }
   }
   toggle.addEventListener("click", function () { motion = !motion; store.set("jr-motion", motion ? "on" : "off"); applyMotion(); });
   applyMotion();
@@ -46,14 +60,6 @@
     if (ms === 0) cdTitle.textContent = "The celebration is here.";
   }
   tick(); setInterval(tick, 1000);
-
-  // Original invitation dialog
-  var dialog = $(".invitation-dialog"), opener = $(".invitation-content .text-button");
-  function closeDialog() { dialog.close(); }
-  opener.addEventListener("click", function () { dialog.showModal(); document.body.style.overflow = "hidden"; });
-  dialog.addEventListener("close", function () { document.body.style.overflow = ""; opener.focus(); });
-  dialog.addEventListener("click", function (e) { if (e.target === dialog) closeDialog(); });
-  $(".dialog-close").addEventListener("click", closeDialog);
 
   // Couple photos: one continuous looping strip (the set is duplicated so the loop has no visible join)
   var track = $("#gallery-track"), strip = document.createElement("div");

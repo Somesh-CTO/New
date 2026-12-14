@@ -86,7 +86,7 @@ button,input,select,textarea{font-family:inherit}
 .side-flowers .r{right:0;transform:translate(46%,-50%) scaleX(-1)}
 .side-flowers.reveal-ready:not(.revealed) .l{transform:translate(-105%,-50%) rotate(-8deg);opacity:0}
 .side-flowers.reveal-ready:not(.revealed) .r{transform:translate(105%,-50%) scaleX(-1) rotate(-8deg);opacity:0}
-.side-flowers i{opacity:.9;filter:brightness(1.18) saturate(1.15)}
+.side-flowers i{opacity:.9;will-change:transform,opacity}
 .side-flowers.revealed .l{animation:5.5s 2.2s ease-in-out infinite alternate flower-breathe}
 .side-flowers.revealed .r{animation:5.5s 2.6s ease-in-out infinite alternate flower-breathe}
 @keyframes flower-breathe{0%{scale:1;opacity:.9}to{scale:1.045;opacity:.68}}
@@ -133,3 +133,9 @@ button,input,select,textarea{font-family:inherit}
 @media (max-width:800px){.dress-section{padding:65px 18px 70px}.dress-groups{grid-template-columns:1fr;gap:38px}.dress-rule{flex-direction:row;justify-content:center}.dress-rule i{flex:0 0 70px;width:70px;height:1px;background:linear-gradient(90deg,#0000,#a68c50)}.dress-rule i:last-child{background:linear-gradient(270deg,#0000,#a68c50)}.swatches span{font-size:.6rem;letter-spacing:.06em}.dress-group h3{font-size:2.6rem}}
 .dress-groups{align-items:start}
 @media (max-width:800px){.swatches{gap:14px}.swatches i{outline-offset:4px}}
+/* Smoother motion: strips slide on their own GPU layer, gentler reveals */
+.breaker-strip{background-image:none;overflow:hidden}
+.breaker-strip:before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--tw,480px)*-1);right:0;background:url(art/frieze.jpg) 0 0/auto 100% repeat-x;transform:translate3d(var(--x,0px),0,0);will-change:transform}
+.cover-portrait img{will-change:transform}
+@media (prefers-reduced-motion:no-preference){.reveal-ready{transition:opacity 1.3s cubic-bezier(.22,.61,.36,1),transform 1.5s cubic-bezier(.22,.61,.36,1);transform:translateY(20px)}.reveal-ready.revealed{transform:none}}
+[data-motion=off] .reveal-ready{transition:none}
