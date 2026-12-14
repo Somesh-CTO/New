@@ -35,18 +35,7 @@
     var v = fields[n.dataset.f];
     n.textContent = typeof v === "string" ? v : "";
   });
-  document.title = (W.groom || "") + " weds " + (W.bride || "") + " — Wedding Invitation";
-  $("monogram").textContent = W.monogram || "";
-
-  // ── Cover photo: use it only if the file actually exists
-  if (W.coverPhoto) {
-    var probe = new Image();
-    probe.onload = function () {
-      $("coverPhoto").setAttribute("href", W.coverPhoto);
-      document.querySelector(".arch-placeholder").style.display = "none";
-    };
-    probe.src = W.coverPhoto;
-  }
+  document.title = (W.bride || "") + " & " + (W.groom || "") + " — Wedding Invitation";
 
   // ── Event cards
   var events = $("events");
@@ -67,14 +56,14 @@
     card.appendChild(svgUse("spray", "spray s-bot"));
     events.appendChild(card);
   });
-  if (!events.children.length) { events.hidden = true; document.querySelector(".on-events").hidden = true; }
+  if (!events.children.length) events.hidden = true;
 
   if (W.mapsUrl) $("mapsLink").href = W.mapsUrl; else $("route").hidden = true;
 
   // ── Photo slideshow
   var slides = $("slides"), dots = $("dots"), photos = W.gallery || [];
   if (!photos.length) {
-    slides.appendChild(el("div", "empty", W.monogram || ""));
+    $("frame").hidden = true;
   } else {
     photos.forEach(function (src, i) {
       var im = new Image(); im.src = src; im.alt = ""; im.loading = "lazy";
@@ -131,22 +120,11 @@
     stars.appendChild(st);
   }
 
-  // ── Reveal on scroll + gentle parallax on the cover garden
+  // ── Reveal on scroll
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { threshold: 0.15 });
   document.querySelectorAll(".reveal").forEach(function (n) { io.observe(n); });
-
-  var garden = $("garden"), queued = false;
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    addEventListener("scroll", function () {
-      if (queued) return; queued = true;
-      requestAnimationFrame(function () {
-        queued = false;
-        if (scrollY < innerHeight * 1.2) garden.style.transform = "translateY(" + scrollY * 0.25 + "px)";
-      });
-    }, { passive: true });
-  }
 
   // ── Music
   if (W.music) {
@@ -208,7 +186,7 @@
           status.textContent = "Sorry, that didn't go through. Please try again.";
         });
     } else if (W.whatsappNumber) {
-      var text = "RSVP — " + (W.groom || "") + " & " + (W.bride || "") +
+      var text = "RSVP — " + (W.bride || "") + " & " + (W.groom || "") +
         "\nName: " + data.name +
         "\nAttending: " + data.attending +
         (attending ? "\nGuests: " + data.guests : "") +

@@ -6,7 +6,7 @@ A long-scroll wedding invitation: cover, invitation wording, event cards, route,
 
 Everything is in **`config.js`**: names, families, events, map links, story, things to know, Instagram link, quote. Anything left empty is hidden.
 
-**Cover photo** — save a portrait image as `assets/cover.jpg` and it appears inside the arch automatically (until then a monogram is shown).
+**Artwork** — the cover, border strips and floral side panels in `assets/` are cropped from the invitation design. Replace those files to change the art.
 
 **Couple photos** — add portrait photos to `assets/` and list them in `gallery` for the slideshow.
 

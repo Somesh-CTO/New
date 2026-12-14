@@ -97,81 +97,36 @@
 <main>
   <!-- ═════ Cover ═════ -->
   <section class="cover" id="cover">
-    <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
-    <div class="garden" id="garden" aria-hidden="true">
-      <svg class="p iris  a"><use href="#iris"/></svg>
-      <svg class="p sprig b"><use href="#sprig"/></svg>
-      <svg class="p sprig c"><use href="#sprig"/></svg>
-      <svg class="p iris  d"><use href="#iris"/></svg>
-      <svg class="p sprig e"><use href="#sprig"/></svg>
-      <svg class="p sprig f"><use href="#sprig"/></svg>
-      <svg class="p sprig g"><use href="#sprig"/></svg>
-      <svg class="p sprig h"><use href="#sprig"/></svg>
-      <svg class="p bird  i"><use href="#bird"/></svg>
-      <svg class="p bird  j"><use href="#bird"/></svg>
-    </div>
-
-    <div class="cover-text top">
-      <h1><span data-f="groom"></span><em>weds</em><span data-f="bride"></span></h1>
-    </div>
-
-    <div class="arch-wrap">
-      <svg class="arch" viewBox="0 0 300 430" role="img" aria-label="The couple">
-        <defs>
-          <clipPath id="archClip"><path d="M3 427 V140 H40 V120 A110 110 0 0 1 260 120 V140 H297 V427 Z"/></clipPath>
-          <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#55632f"/><stop offset="1" stop-color="#6f7a3f"/>
-          </linearGradient>
-        </defs>
-        <g clip-path="url(#archClip)">
-          <rect width="300" height="430" fill="url(#archFill)"/>
-          <rect width="300" height="430" filter="url(#grain)" opacity=".5"/>
-          <g class="arch-placeholder">
-            <use href="#sprig" x="-10" y="190" width="110" height="240" class="ghost"/>
-            <use href="#sprig" x="200" y="190" width="110" height="240" class="ghost"/>
-            <text id="monogram" x="150" y="262" text-anchor="middle"></text>
-          </g>
-          <image id="coverPhoto" width="300" height="430" preserveAspectRatio="xMidYMid slice"/>
-        </g>
-        <path class="arch-line" d="M3 427 V140 H40 V120 A110 110 0 0 1 260 120 V140 H297 V427 Z"/>
-      </svg>
+    <div class="cover-bg" aria-hidden="true"></div>
+    <img class="cover-art" src="assets/cover.jpg" width="1278" height="1400" alt="Painted portrait of the couple framed by a golden arch, surrounded by flowers and birds">
+    <div class="cover-text">
       <span class="plate">Save the date</span>
+      <h1><span data-f="bride"></span><em>and</em><span data-f="groom"></span></h1>
+      <p class="cover-date" data-f="dateLong"></p>
     </div>
-
-    <p class="cover-date" data-f="dateLong"></p>
     <a class="scroll" href="#invite" aria-label="Scroll to the invitation">⌄</a>
   </section>
 
-  <div class="frieze" aria-hidden="true"></div>
+  <img class="strip" src="assets/strip.jpg" width="1278" height="306" alt="">
 
   <!-- ═════ Invitation ═════ -->
-  <section class="invite band-teal" id="invite">
+  <section class="invite band-olive" id="invite">
+    <i class="dam l" aria-hidden="true"></i><i class="dam r" aria-hidden="true"></i>
     <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
     <div class="inner">
       <div class="reveal">
         <p class="invocation" data-f="invocation"></p>
-        <svg class="lotus" viewBox="0 0 120 70" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-            <path d="M60 8c10 14 10 34 0 50c-10-16-10-36 0-50z"/>
-            <path d="M60 58c-16-4-26-18-28-36c14 4 24 18 28 36zM60 58c16-4 26-18 28-36c-14 4-24 18-28 36z"/>
-            <path d="M60 58c-20 2-36-6-46-22c18-2 34 6 46 22zM60 58c20 2 36-6 46-22c-18-2-34 6-46 22z"/>
-            <path d="M22 64h76"/>
-          </g>
-        </svg>
-        <p class="lead" data-f="blessingsLead"></p>
-        <p class="lead" data-f="elders"></p>
-        <p class="dash" aria-hidden="true">——</p>
-        <p class="lead" data-f="hosts"></p>
+        <p class="host" data-f="hosts"></p>
       </div>
-      <h2 class="mega reveal">Invite</h2>
+      <h2 class="mega reveal" data-f="inviteWord"></h2>
       <p class="lead reveal" data-f="inviteLine"></p>
       <div class="names reveal">
-        <span data-f="groom"></span><em>&amp;</em><span data-f="bride"></span>
+        <span data-f="bride"></span><em>and</em><span data-f="groom"></span>
       </div>
       <div class="reveal">
-        <p class="lead" data-f="groomFamily"></p>
         <p class="lead" data-f="brideFamily"></p>
-        <p class="lead on-events">On the following events</p>
+        <p class="lead" data-f="groomFamily"></p>
+        <div class="rule"><svg><use href="#rosette"/></svg><i></i><svg><use href="#rosette"/></svg></div>
       </div>
     </div>
 
@@ -278,6 +233,7 @@
         <div><b id="cd-s">0</b><span>seconds</span></div>
       </div>
       <p class="quote" data-f="quote"></p>
+      <p class="regards" data-f="regards"></p>
     </div>
     <svg class="pavilion" viewBox="0 0 400 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
       <g fill="#0d1230">
@@ -292,7 +248,7 @@
         <path d="M74 98V86a10 10 0 0 1 20 0v12zM306 98V86a10 10 0 0 1 20 0v12z"/>
       </g>
     </svg>
-    <footer><span data-f="groom"></span> &amp; <span data-f="bride"></span></footer>
+    <footer><span data-f="bride"></span> &amp; <span data-f="groom"></span></footer>
   </section>
 </main>
 
