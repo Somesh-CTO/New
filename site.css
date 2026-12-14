@@ -95,3 +95,12 @@ button,input,select,textarea{font-family:inherit}
 [data-motion=off] .side-flowers .l{transform:translate(-46%,-50%)!important;opacity:.9!important}
 [data-motion=off] .side-flowers .r{transform:translate(46%,-50%) scaleX(-1)!important;opacity:.9!important}
 .cover-strip{margin-top:0;z-index:2}
+/* Couple photos as a continuous looping strip */
+.gallery-track{display:block;overflow:hidden;padding:24px 0 30px;scroll-snap-type:none}
+.gallery-strip{display:flex;width:max-content;animation:70s linear infinite photo-loop;will-change:transform}
+.gallery-strip .photo{width:min(62vw,300px);padding:0;margin:0 14px;transform:none;opacity:1;transition:none}
+.gallery-strip .photo:before{inset:-8px -8px 0}
+@keyframes photo-loop{to{transform:translateX(-50%)}}
+@media (hover:hover){.gallery-track:hover .gallery-strip{animation-play-state:paused}}
+@media (max-width:700px){.gallery-strip{animation-duration:55s}.gallery-strip .photo{margin:0 10px}}
+[data-motion=off] .gallery-track{overflow-x:auto}
