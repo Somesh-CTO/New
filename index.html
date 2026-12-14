@@ -99,13 +99,25 @@
 <main>
   <!-- ═════ Cover ═════ -->
   <section class="cover" id="cover">
-    <div class="cover-bg" aria-hidden="true"></div>
-    <img class="cover-art" src="assets/cover.jpg" width="1278" height="1400" alt="Painted portrait of the couple framed by a golden arch, surrounded by flowers and birds">
+    <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+    <i class="cdam l" aria-hidden="true"></i><i class="cdam r" aria-hidden="true"></i>
+    <div class="dust" id="dust" aria-hidden="true"></div>
+    <figure class="art">
+      <img class="cframe" src="assets/frame.jpg" width="1278" height="1400" alt="Painted portrait of the couple framed by a golden arch, surrounded by flowers and birds">
+      <div class="carch" aria-hidden="true"><img src="assets/portrait.jpg" width="800" height="1331" alt=""></div>
+      <i class="cmono" aria-hidden="true"></i>
+    </figure>
     <div class="cover-text">
+      <div class="orn" aria-hidden="true"><i></i><svg><use href="#rosette"/></svg><i></i></div>
       <span class="plate">Save the date</span>
-      <h1><span data-f="bride"></span><em>and</em><span data-f="groom"></span></h1>
+      <h1 id="coverNames"><span data-f="bride"></span><em>and</em><span data-f="groom"></span></h1>
       <p class="cover-date" data-f="dateLong"></p>
+      <p class="cover-place" data-f="place"></p>
+      <p class="cover-quote" data-f="quote"></p>
     </div>
+    <svg class="csprig l" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="csprig r" aria-hidden="true"><use href="#sprig"/></svg>
+    <i class="cfrieze" aria-hidden="true"></i>
     <a class="scroll" href="#invite" aria-label="Scroll to the invitation">⌄</a>
   </section>
 

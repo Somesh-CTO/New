@@ -30,11 +30,26 @@
   }
 
   // ── Text fields
-  var fields = Object.assign({}, W, { dateLong: valid ? dateLong() : "" });
+  var fields = Object.assign({}, W, { dateLong: valid ? dateLong() : "", place: ((W.events || [])[0] || {}).venue || "" });
   document.querySelectorAll("[data-f]").forEach(function (n) {
     var v = fields[n.dataset.f];
     n.textContent = typeof v === "string" ? v : "";
   });
+  // ── Cover: letter-by-letter names and drifting gold dust
+  var li = 0;
+  document.querySelectorAll("#coverNames [data-f]").forEach(function (n) {
+    var t = n.textContent; n.textContent = ""; n.setAttribute("aria-label", t);
+    t.split("").forEach(function (ch) {
+      var b = document.createElement("b"); b.textContent = ch; b.setAttribute("aria-hidden", "true"); b.style.setProperty("--i", li++); n.appendChild(b);
+    });
+    li += 3;
+  });
+  var dust = document.getElementById("dust");
+  for (var d = 0; dust && d < 16; d++) {
+    var p = document.createElement("i");
+    p.style.cssText = "left:" + (4 + Math.random() * 92) + "%;--s:" + (3 + Math.random() * 5) + "px;--d:" + (9 + Math.random() * 9) + "s;--w:" + (2 + Math.random() * 10) + "s;--x:" + (Math.random() * 60 - 30) + "px";
+    dust.appendChild(p);
+  }
   document.title = (W.bride || "") + " & " + (W.groom || "") + " — Wedding Invitation";
 
   // ── Event cards
