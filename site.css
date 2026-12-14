@@ -94,3 +94,4 @@ button,input,select,textarea{font-family:inherit}
 [data-motion=off] .side-flowers i{transition:none;animation:none}
 [data-motion=off] .side-flowers .l{transform:translate(-46%,-50%)!important;opacity:.5!important}
 [data-motion=off] .side-flowers .r{transform:translate(46%,-50%) scaleX(-1)!important;opacity:.5!important}
+.cover-strip{margin-top:0;z-index:2}
