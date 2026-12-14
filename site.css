@@ -23,3 +23,9 @@
 @media (max-width:700px){.couple-section{padding:70px 0 60px}.gallery-arrow{display:none}.gallery-track{gap:16px}}
 .bismillah{font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;font-size:2rem;line-height:1.9;letter-spacing:0;color:#7d7049;margin:0}
 @media (max-width:700px){.bismillah{font-size:1.65rem}}
+/* Names in Samarkan */
+@font-face{font-family:"Samarkan";src:url(fonts/samarkan.ttf) format("truetype");font-display:swap}
+.names,.invitation-names,.footer-names{font-family:"Samarkan",var(--serif);letter-spacing:0}
+.names em,.names .ampersand,.invitation-names em,.footer-names em{font-family:var(--serif)}
+.names{line-height:1}
+@media (max-width:700px){.invitation-names{font-size:3.3rem}.footer-names{font-size:2.7rem}}
