@@ -40,5 +40,5 @@ window.WEDDING = {
 
   // Where RSVPs go — set ONE of these (see README):
   rsvpEndpoint: "",                      // Google Apps Script web-app URL or Formspree URL
-  whatsappNumber: ""                     // digits with country code, e.g. "919876543210"
+  whatsappNumber: "919020452927"                   // digits with country code, e.g. "919876543210"
 };
