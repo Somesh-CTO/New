@@ -1,39 +1,11 @@
-# Wedding RSVP site
+# Jisha & Razi — wedding invitation
 
-A long-scroll wedding invitation: cover, invitation wording, event cards, route, couple slideshow, RSVP form, things to know and a countdown. Plain HTML/CSS/JS — no build step — so it runs on GitHub Pages as-is.
+A single-page wedding invitation with an RSVP form. Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from the `gh-pages` branch.
 
-## Personalise
+- `index.html` — all the wording.
+- `site.css` — the design.
+- `site.js` — menu, animations, countdown and the RSVP form. Replies open in WhatsApp addressed to the number in `WHATSAPP` at the top of the file; the wedding date for the countdown is `WEDDING` just below it.
+- `art/`, `fonts/` — artwork and typefaces.
+- `jisha-razi-wedding.ics` — the "Add to your calendar" file.
 
-Everything is in **`config.js`**: names, families, events, map links, story, things to know, Instagram link, quote. Anything left empty is hidden.
-
-**Artwork** — the cover frame and portrait, border strips, floral side panels, paper texture, monogram and the “Venue”/“Time” lettering in `assets/` are cropped from the invitation design. Replace those files to change the art.
-
-**Couple photos** — add portrait photos to `assets/` and list them in `gallery` for the slideshow.
-
-**Music** — add an mp3 to `assets/` and set `music`; a play button appears (browsers don't allow autoplay with sound).
-
-## Collect RSVPs
-
-GitHub Pages is static, so replies need somewhere to go. Set one of these in `config.js`:
-
-### Option A — Google Sheet (free, recommended)
-1. Create a Google Sheet with the header row: `time | name | phone | attending | guests | message`
-2. Extensions → Apps Script, paste:
-   ```js
-   function doPost(e) {
-     var p = e.parameter;
-     SpreadsheetApp.getActiveSpreadsheet().getSheets()[0]
-       .appendRow([new Date(), p.name, p.phone, p.attending, p.guests, p.message]);
-     return ContentService.createTextOutput("ok");
-   }
-   ```
-3. Deploy → New deployment → Web app → Execute as **Me**, access **Anyone**. Copy the URL into `rsvpEndpoint`.
-
-### Option B — Formspree
-Create a form at formspree.io and put its URL in `rsvpEndpoint`.
-
-### Option C — WhatsApp
-Set `whatsappNumber` (digits with country code). Submitting opens WhatsApp with the reply pre-filled.
-
-## Publish on GitHub Pages
-Repo → Settings → Pages → Source: *Deploy from a branch* → pick the branch, folder `/ (root)` → Save.
+Preview locally with `python3 -m http.server` and open http://localhost:8000.
