@@ -1,12 +1,16 @@
 # Wedding RSVP site
 
-A single-page wedding invitation with an RSVP form. Plain HTML/CSS/JS — no build step — so it runs on GitHub Pages as-is.
+A long-scroll wedding invitation: cover, invitation wording, event cards, route, couple slideshow, RSVP form, things to know and a countdown. Plain HTML/CSS/JS — no build step — so it runs on GitHub Pages as-is.
 
 ## Personalise
 
-Everything is in **`config.js`**: names, families, venue, date/time, quote, map link.
+Everything is in **`config.js`**: names, families, events, map links, story, things to know, Instagram link, quote. Anything left empty is hidden.
 
 **Cover photo** — save a portrait image as `assets/cover.jpg` and it appears inside the arch automatically (until then a monogram is shown).
+
+**Couple photos** — add portrait photos to `assets/` and list them in `gallery` for the slideshow.
+
+**Music** — add an mp3 to `assets/` and set `music`; a play button appears (browsers don't allow autoplay with sound).
 
 ## Collect RSVPs
 

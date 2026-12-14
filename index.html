@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1f4a45">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Yatra+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Upright:wght@400;500&family=Yatra+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -71,6 +71,20 @@
       <path class="bird-wing" d="M22 26 C32 18 44 22 50 30 C40 36 28 34 22 26Z"/>
       <circle cx="62" cy="21" r="1.4" fill="#1a1a1a"/>
     </symbol>
+    <symbol id="spray" viewBox="0 0 120 110">
+      <g class="leaf">
+        <use href="#leaf" transform="translate(52 60) rotate(150) scale(1.6)"/>
+        <use href="#leaf" transform="translate(70 62) rotate(40) scale(1.5)"/>
+        <use href="#leaf" transform="translate(60 40) rotate(-80) scale(1.3)"/>
+        <use href="#leaf" transform="translate(44 50) rotate(-150) scale(1.4)"/>
+        <use href="#leaf" transform="translate(80 46) rotate(-25) scale(1.4)"/>
+      </g>
+      <use href="#bloom" transform="translate(40 44) scale(1.9)"/>
+      <use href="#bloom" transform="translate(74 34) scale(1.6) rotate(30)"/>
+      <use href="#bloom" transform="translate(64 68) scale(2.1) rotate(15)"/>
+      <use href="#bloom" transform="translate(94 62) scale(1.3)"/>
+      <use href="#bloom" transform="translate(24 72) scale(1.2) rotate(40)"/>
+    </symbol>
     <symbol id="rosette" viewBox="-12 -12 24 24">
       <g fill="currentColor">
         <ellipse rx="2.6" ry="9"/><ellipse rx="2.6" ry="9" transform="rotate(45)"/>
@@ -84,7 +98,7 @@
   <!-- ═════ Cover ═════ -->
   <section class="cover" id="cover">
     <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
-    <div class="garden" aria-hidden="true">
+    <div class="garden" id="garden" aria-hidden="true">
       <svg class="p iris  a"><use href="#iris"/></svg>
       <svg class="p sprig b"><use href="#sprig"/></svg>
       <svg class="p sprig c"><use href="#sprig"/></svg>
@@ -95,6 +109,10 @@
       <svg class="p sprig h"><use href="#sprig"/></svg>
       <svg class="p bird  i"><use href="#bird"/></svg>
       <svg class="p bird  j"><use href="#bird"/></svg>
+    </div>
+
+    <div class="cover-text top">
+      <h1><span data-f="groom"></span><em>weds</em><span data-f="bride"></span></h1>
     </div>
 
     <div class="arch-wrap">
@@ -117,107 +135,170 @@
         </g>
         <path class="arch-line" d="M3 427 V140 H40 V120 A110 110 0 0 1 260 120 V140 H297 V427 Z"/>
       </svg>
+      <span class="plate">Save the date</span>
     </div>
 
-    <div class="cover-text">
-      <p class="eyebrow">You are invited</p>
-      <h1><span data-f="bride"></span> <em>and</em> <span data-f="groom"></span></h1>
-      <p class="cover-date" data-f="dateLong"></p>
-      <a class="btn" href="#rsvp">RSVP</a>
-    </div>
-    <a class="scroll" href="#details" aria-label="Scroll to details">⌄</a>
+    <p class="cover-date" data-f="dateLong"></p>
+    <a class="scroll" href="#invite" aria-label="Scroll to the invitation">⌄</a>
   </section>
 
   <div class="frieze" aria-hidden="true"></div>
 
-  <!-- ═════ Details ═════ -->
-  <section class="details" id="details">
+  <!-- ═════ Invitation ═════ -->
+  <section class="invite band-teal" id="invite">
+    <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+    <div class="inner">
+      <div class="reveal">
+        <p class="invocation" data-f="invocation"></p>
+        <svg class="lotus" viewBox="0 0 120 70" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M60 8c10 14 10 34 0 50c-10-16-10-36 0-50z"/>
+            <path d="M60 58c-16-4-26-18-28-36c14 4 24 18 28 36zM60 58c16-4 26-18 28-36c-14 4-24 18-28 36z"/>
+            <path d="M60 58c-20 2-36-6-46-22c18-2 34 6 46 22zM60 58c20 2 36-6 46-22c-18-2-34 6-46 22z"/>
+            <path d="M22 64h76"/>
+          </g>
+        </svg>
+        <p class="lead" data-f="blessingsLead"></p>
+        <p class="lead" data-f="elders"></p>
+        <p class="dash" aria-hidden="true">——</p>
+        <p class="lead" data-f="hosts"></p>
+      </div>
+      <h2 class="mega reveal">Invite</h2>
+      <p class="lead reveal" data-f="inviteLine"></p>
+      <div class="names reveal">
+        <span data-f="groom"></span><em>&amp;</em><span data-f="bride"></span>
+      </div>
+      <div class="reveal">
+        <p class="lead" data-f="groomFamily"></p>
+        <p class="lead" data-f="brideFamily"></p>
+        <p class="lead on-events">On the following events</p>
+      </div>
+    </div>
+
+    <div class="events" id="events"></div>
+
+    <div class="route reveal" id="route">
+      <h2 class="caps">See the<br>route</h2>
+      <p class="lead">Click to open the map</p>
+      <a class="pulse" id="mapsLink" target="_blank" rel="noopener" aria-label="Open the venue in Google Maps"><i></i></a>
+    </div>
+  </section>
+
+  <div class="frieze" aria-hidden="true"></div>
+
+  <!-- ═════ Couple + RSVP ═════ -->
+  <section class="couple band-rose" id="couple">
     <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
     <svg class="damask l" aria-hidden="true"><use href="#sprig"/></svg>
     <svg class="damask r" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="inner">
+      <div class="reveal">
+        <p class="kicker">Meet the</p>
+        <h2 class="caps">Bride and<br>Groom</h2>
+        <p class="story" data-f="story"></p>
+      </div>
+      <div class="frame reveal" id="frame">
+        <div class="slides" id="slides"></div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
 
+    <div class="rsvp" id="rsvp">
+      <div class="reveal">
+        <h2 class="caps big">Please<br>RSVP</h2>
+        <p class="lead" data-f="rsvpBy"></p>
+      </div>
+      <div class="card reveal">
+        <form id="rsvpForm" novalidate>
+          <label>Your name
+            <input name="name" type="text" autocomplete="name" required>
+          </label>
+          <label>Phone <span class="opt">(optional)</span>
+            <input name="phone" type="tel" autocomplete="tel">
+          </label>
+          <fieldset>
+            <legend>Will you be joining us?</legend>
+            <div class="choice">
+              <label><input type="radio" name="attending" value="Yes" required checked><span>Joyfully accept</span></label>
+              <label><input type="radio" name="attending" value="No"><span>Regretfully decline</span></label>
+            </div>
+          </fieldset>
+          <label id="guestsRow">Number of guests
+            <select name="guests">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
+            </select>
+          </label>
+          <label>A note for the couple <span class="opt">(optional)</span>
+            <textarea name="message" rows="3"></textarea>
+          </label>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <button class="btn solid" type="submit" id="send">Send reply</button>
+          <p class="status" id="status" role="status"></p>
+        </form>
+        <div class="thanks" id="thanks" hidden>
+          <svg><use href="#rosette"/></svg>
+          <h3>Thank you</h3>
+          <p id="thanksMsg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="frieze" aria-hidden="true"></div>
+
+  <!-- ═════ Things to know ═════ -->
+  <section class="know band-olive" id="know">
+    <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+    <svg class="damask l" aria-hidden="true"><use href="#sprig"/></svg>
+    <svg class="damask r" aria-hidden="true"><use href="#sprig"/></svg>
+    <div class="inner">
+      <div class="reveal" id="knowHead">
+        <h2 class="caps">Things<br>to know</h2>
+        <p class="lead">To help you feel at ease and enjoy every moment of the celebrations, here are a few details we'd love for you to know before the big day.</p>
+      </div>
+      <div id="tips"></div>
+      <div class="follow reveal" id="follow">
+        <h2 class="caps big">Follow<br>the<br>action</h2>
+        <p class="lead">Click to open our Instagram page</p>
+        <a class="pulse" id="instaLink" target="_blank" rel="noopener" aria-label="Open our Instagram page"><i></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ Countdown finale ═════ -->
+  <section class="night" id="countdownSection">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <svg class="moon" viewBox="0 0 40 40" aria-hidden="true"><path d="M27 4a17 17 0 1 0 9 27A14 14 0 0 1 27 4z" fill="#f6e7b0"/></svg>
     <div class="inner reveal">
-      <p class="host" data-f="hostLine"></p>
-      <p class="small" data-f="inviteLine"></p>
-
-      <h2 class="names">
-        <span data-f="bride"></span>
-        <em>and</em>
-        <span data-f="groom"></span>
-      </h2>
-      <p class="family" data-f="brideFamily"></p>
-      <p class="family" data-f="groomFamily"></p>
-
-      <div class="rule"><svg><use href="#rosette"/></svg><i></i><svg><use href="#rosette"/></svg></div>
-
-      <h3>Venue</h3>
-      <p class="big" data-f="venueName"></p>
-      <a class="link" id="mapsLink" target="_blank" rel="noopener">View on map</a>
-
-      <h3>Time</h3>
-      <p class="big" data-f="dateOn"></p>
-      <p class="small" data-f="timeText"></p>
-
+      <h2 class="script" id="cdTitle">The countdown begins</h2>
       <div class="countdown" id="countdown" aria-live="off">
         <div><b id="cd-d">0</b><span>days</span></div>
         <div><b id="cd-h">0</b><span>hours</span></div>
         <div><b id="cd-m">0</b><span>minutes</span></div>
         <div><b id="cd-s">0</b><span>seconds</span></div>
       </div>
-
       <p class="quote" data-f="quote"></p>
-      <p class="small" data-f="regards"></p>
     </div>
-  </section>
-
-  <div class="frieze" aria-hidden="true"></div>
-
-  <!-- ═════ RSVP ═════ -->
-  <section class="rsvp" id="rsvp">
-    <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
-    <div class="card reveal">
-      <h2>RSVP</h2>
-      <p class="small" data-f="rsvpBy"></p>
-
-      <form id="rsvpForm" novalidate>
-        <label>Your name
-          <input name="name" type="text" autocomplete="name" required>
-        </label>
-        <label>Phone <span class="opt">(optional)</span>
-          <input name="phone" type="tel" autocomplete="tel">
-        </label>
-
-        <fieldset>
-          <legend>Will you be joining us?</legend>
-          <div class="choice">
-            <label><input type="radio" name="attending" value="Yes" required checked><span>Joyfully accept</span></label>
-            <label><input type="radio" name="attending" value="No"><span>Regretfully decline</span></label>
-          </div>
-        </fieldset>
-
-        <label id="guestsRow">Number of guests
-          <select name="guests">
-            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
-          </select>
-        </label>
-        <label>A note for the couple <span class="opt">(optional)</span>
-          <textarea name="message" rows="3"></textarea>
-        </label>
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-
-        <button class="btn solid" type="submit">Send reply</button>
-        <p class="status" id="status" role="status"></p>
-      </form>
-
-      <div class="thanks" id="thanks" hidden>
-        <svg><use href="#rosette"/></svg>
-        <h3>Thank you</h3>
-        <p id="thanksMsg"></p>
-      </div>
-    </div>
-    <footer><span data-f="bride"></span> &amp; <span data-f="groom"></span></footer>
+    <svg class="pavilion" viewBox="0 0 400 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <g fill="#0d1230">
+        <path d="M200 6c3 10 26 16 34 40h-68c8-24 31-30 34-40z"/><rect x="160" y="46" width="80" height="14"/>
+        <path d="M84 50c2 7 16 10 20 26H64c4-16 18-19 20-26zM316 50c2 7 16 10 20 26h-40c4-16 18-19 20-26z"/>
+        <rect x="62" y="76" width="44" height="26"/><rect x="294" y="76" width="44" height="26"/>
+        <rect x="40" y="60" width="320" height="0"/><rect x="36" y="100" width="328" height="12"/>
+        <rect x="46" y="112" width="308" height="118"/><rect x="0" y="214" width="400" height="16"/>
+      </g>
+      <g fill="#f2c462" class="glow">
+        <path d="M66 214v-58a16 16 0 0 1 32 0v58zM124 214v-58a16 16 0 0 1 32 0v58zM182 214v-64a18 18 0 0 1 36 0v64zM244 214v-58a16 16 0 0 1 32 0v58zM302 214v-58a16 16 0 0 1 32 0v58z"/>
+        <path d="M74 98V86a10 10 0 0 1 20 0v12zM306 98V86a10 10 0 0 1 20 0v12z"/>
+      </g>
+    </svg>
+    <footer><span data-f="groom"></span> &amp; <span data-f="bride"></span></footer>
   </section>
 </main>
+
+<button class="music" id="music" hidden aria-label="Play music" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-play" d="M8 5v14l11-7z"/><path class="ico-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+</button>
 
 <script src="config.js"></script>
 <script src="script.js"></script>
