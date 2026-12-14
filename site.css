@@ -107,3 +107,6 @@ button,input,select,textarea{font-family:inherit}
 /* Countdown band back to olive, using the invite's olive texture */
 .countdown-section{background:#77724b url(art/olive-texture.jpg) center/cover no-repeat}
 .countdown-section:before{content:none}
+/* RSVP section: dark green texture, no garden overlay */
+.rsvp-section{background:var(--green) url(art/green-texture.jpg) center/cover no-repeat}
+.rsvp-section:before{content:none}
