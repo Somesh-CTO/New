@@ -51,7 +51,8 @@ h1 em{font:italic 400 .45em var(--serif);color:#f0d98c}
 @media (max-width:600px){.dam{opacity:.3}}
 
 /* ── Invitation ── */
-.invite{padding:70px 0 110px}
+.invite{padding:70px 0 110px;background:linear-gradient(rgba(52,48,24,.22),rgba(52,48,24,.38)),url(assets/paper.jpg) center/cover #6b6540}
+.invite>.grain{display:none}
 .host{font-size:1.4rem;font-weight:500}
 .rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:40px auto 0;color:#e9dcae}
 .rule i{height:1px;width:min(52vw,250px);background:currentColor;opacity:.6}
@@ -65,11 +66,16 @@ h1 em{font:italic 400 .45em var(--serif);color:#f0d98c}
 .on-events{margin-top:2.2em}
 
 .events{position:relative;display:grid;gap:64px;margin:80px auto 0;max-width:560px;padding-inline:26px}
-.event{position:relative;width:min(100%,330px);margin:auto;aspect-ratio:3/4.1;border-radius:150px;padding:10px;
+.event{position:relative;width:min(100%,330px);margin:auto;aspect-ratio:3/4.3;border-radius:150px;padding:10px;
   background:linear-gradient(160deg,#e9d98a,#b99a3e 60%,#e9d98a);box-shadow:0 20px 34px rgba(0,0,0,.35)}
 .event .face{height:100%;border-radius:140px;background:radial-gradient(120% 90% at 30% 20%,#f6f0c9 0,#e4dc9f 60%,#cfc884 100%);color:#2f5d55;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;padding:34px 30px}
-.event h3{font-family:var(--upright);text-transform:uppercase;letter-spacing:.1em;font-size:2rem;margin-bottom:.9em}
+.event h3{font-family:var(--upright);text-transform:uppercase;letter-spacing:.1em;font-size:1.9rem;margin-bottom:.5em}
+.lettering{display:block;background:currentColor;margin:.9em auto .35em;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.lettering.venue{--m:url(assets/venue.png);width:120px;height:27px}
+.lettering.time{--m:url(assets/time.png);width:70px;height:33px}
+.mono{display:block;width:72px;height:80px;margin:0 auto 18px;background:#7d1a24;-webkit-mask:url(assets/monogram.png) center/contain no-repeat;mask:url(assets/monogram.png) center/contain no-repeat}
+footer .mono{background:#f6e7b0;width:54px;height:60px;margin-bottom:10px}
 .event p{font-size:1.08rem;margin:0}
 .event a{color:inherit;font-size:.9rem;margin-top:.9em;text-underline-offset:4px}
 .event .spray{position:absolute;width:124px;height:114px;--c:#f6dfb4;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}

@@ -25,7 +25,7 @@ window.WEDDING = {
 
   // Meet the bride and groom
   story: "We are both so delighted that you are able to join us in celebrating what we hope will be one of the happiest days of our lives. We look forward to seeing you at the wedding.",
-  gallery: [],                           // e.g. ["assets/1.jpg", "assets/2.jpg"] — portrait photos, shown as a slideshow
+  gallery: ["assets/couple.jpg"],        // e.g. ["assets/1.jpg", "assets/2.jpg"] — portrait photos, shown as a slideshow
 
   // Things to know — icon is one of: hashtag, sun, stay, car, dress, gift
   // e.g. { icon: "car", title: "Parking", text: "Parking is available at the venue." }

@@ -43,8 +43,13 @@
     var card = el("article", "event reveal");
     var face = el("div", "face");
     face.appendChild(el("h3", "", ev.name));
+    function lettering(kind, label) {
+      var s = el("span", "lettering " + kind); s.setAttribute("role", "img"); s.setAttribute("aria-label", label);
+      face.appendChild(s);
+    }
+    if (ev.venue) { lettering("venue", "Venue"); face.appendChild(el("p", "", ev.venue)); }
+    if (ev.date || ev.time) lettering("time", "Time");
     if (ev.date) face.appendChild(el("p", "", ev.date));
-    if (ev.venue) face.appendChild(el("p", "", ev.venue));
     if (ev.time) face.appendChild(el("p", "", ev.time));
     var map = ev.mapsUrl || W.mapsUrl;
     if (map) {
