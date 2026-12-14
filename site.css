@@ -73,3 +73,24 @@ button,input,select,textarea{font-family:inherit}
 @keyframes cover-zoom{0%{scale:1.14}to{scale:1}}
 [data-motion=off] .cover-portrait img{transform:none}
 .hero.cover .motion-toggle{line-height:1.2;left:auto;right:8px;bottom:6px;z-index:3;text-shadow:0 1px 3px #000a}
+/* Invitation section: olive texture from the invite, cream text, flowers that slide in from the sides */
+.invitation-section{background:#77724b url(art/olive-texture.jpg) center/cover no-repeat;color:var(--cream)}
+.invitation-section .bismillah{color:#efe2b9}
+.invitation-section .ornament{color:#e3cf95}
+.invitation-section .ornament span{background:linear-gradient(90deg,#0000,#e3cf95)}
+.invitation-section .family span,.invitation-section .invite-line{color:#f1e9d2}
+.invitation-section h2,.invitation-section .family,.invitation-section .closing-line,.invitation-section .text-button{color:var(--cream)}
+.side-flowers,.side-flowers.reveal-ready,.side-flowers.revealed{position:absolute;inset:0;opacity:1;transform:none;pointer-events:none;overflow:hidden}
+.side-flowers i{position:absolute;top:56%;height:min(72%,680px);aspect-ratio:445/627;background:url(art/flower.webp) center/contain no-repeat;opacity:.5;transition:transform 2.2s cubic-bezier(.16,.7,.2,1),opacity 1.6s}
+.side-flowers .l{left:0;transform:translate(-46%,-50%)}
+.side-flowers .r{right:0;transform:translate(46%,-50%) scaleX(-1)}
+.side-flowers.reveal-ready:not(.revealed) .l{transform:translate(-105%,-50%) rotate(-8deg);opacity:0}
+.side-flowers.reveal-ready:not(.revealed) .r{transform:translate(105%,-50%) scaleX(-1) rotate(-8deg);opacity:0}
+.side-flowers.revealed i{animation:7s 2.2s ease-in-out infinite alternate flower-sway}
+@keyframes flower-sway{0%{translate:0}to{translate:14px 0}}
+.side-flowers.revealed .r{animation-direction:alternate-reverse;animation-name:flower-sway-r}
+@keyframes flower-sway-r{0%{translate:-14px 0}to{translate:0}}
+@media (max-width:700px){.side-flowers i{height:46%;opacity:.3}}
+[data-motion=off] .side-flowers i{transition:none;animation:none}
+[data-motion=off] .side-flowers .l{transform:translate(-46%,-50%)!important;opacity:.5!important}
+[data-motion=off] .side-flowers .r{transform:translate(46%,-50%) scaleX(-1)!important;opacity:.5!important}
