@@ -54,3 +54,19 @@ button,input,select,textarea{font-family:inherit}
 .breaker:before{content:"";position:absolute;inset:0;z-index:-1;opacity:1;background:url(art/green-texture.jpg) center/cover no-repeat}
 .breaker-feet{display:block;width:min(100%,1100px);min-width:560px;height:auto;margin:0 auto;position:relative;left:50%;transform:translateX(-50%)}
 .breaker-strip{display:block;height:clamp(44px,7vw,72px);margin-top:-6px;position:relative;background:url(art/frieze.jpg) 0 0/auto 100% repeat-x;border-block:2px solid var(--gold);box-shadow:0 -10px 24px #0004}
+/* Cover: the invitation's first page — garden frame with the portrait seen through the arch */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero.cover{display:block;padding:0;min-height:0;background:#3d5743;text-align:center;line-height:0}
+.hero.cover:before{opacity:.5;background:url(art/green-texture.jpg) center/cover no-repeat;mix-blend-mode:soft-light}
+.cover-page{--w:min(84svh,150vw);position:relative;width:var(--w);aspect-ratio:1512/1800;left:50%;margin-left:calc(var(--w)/-2);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+.cover-page.hero-enter{animation:none}
+.cover-frame{position:absolute;inset:0;width:100%;height:100%;animation:1.6s both cover-frame;transform:scale(calc(1 + var(--scroll,0)*.00035));transform-origin:50% 100%}
+.cover-portrait{position:absolute;left:21%;width:59.2%;top:4.8%;bottom:0;overflow:hidden;animation:2s cubic-bezier(.2,.7,.2,1) both cover-portal}
+.cover-portrait img{width:100%;height:108%;object-fit:cover;object-position:50% 0;transform:translateY(calc(var(--scroll,0)*-.05px));animation:2.6s cubic-bezier(.2,.7,.2,1) both cover-zoom}
+.cover-monogram{position:absolute;left:44.6%;width:14.5%;height:auto;bottom:6%;filter:brightness(0) invert(1) sepia(.12) drop-shadow(0 1px 3px #0005);animation:1.4s 1.2s both enter}
+@keyframes cover-frame{0%{opacity:0;scale:1.08}to{opacity:1;scale:1}}
+@keyframes cover-portal{0%{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes cover-zoom{0%{scale:1.25}to{scale:1}}
+[data-motion=off] .cover-frame,[data-motion=off] .cover-portrait img{transform:none}
+.hero.cover .motion-toggle{line-height:1.2;left:auto;right:8px;bottom:6px;z-index:3;text-shadow:0 1px 3px #000a}
+.hero.cover:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.42;background:url(art/garden-side.webp) 50% 100%/auto 100% repeat-x;-webkit-mask-image:linear-gradient(90deg,#000,#0000 49%,#0000 51%,#000);mask-image:linear-gradient(90deg,#000,#000 calc(50% - 42svh),#0000 calc(50% - 30svh),#0000 calc(50% + 30svh),#000 calc(50% + 42svh),#000)}

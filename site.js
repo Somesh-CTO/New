@@ -10,12 +10,6 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
-  // Menu
-  var menu = $(".menu-button"), nav = $("#navigation");
-  function setMenu(open) { nav.classList.toggle("open", open); menu.setAttribute("aria-expanded", open); menu.textContent = open ? "Close" : "Menu"; }
-  menu.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
-  nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
-
   // Motion on/off and scroll parallax
   var saved = store.get("jr-motion");
   var motion = saved ? saved === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
