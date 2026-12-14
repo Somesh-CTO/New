@@ -1,10 +1,11 @@
+@font-face{font-family:"Samarkan";src:local("Samarkan"),local("Samarkan Normal"),url(assets/samarkan.ttf) format("truetype");font-display:swap}
 :root{
   --teal:#1f4a45; --teal-deep:#173a37; --olive:#6b6540; --olive-deep:#5d5836;
   --rose:#7d3a3a; --rose-deep:#5f2828; --night:#141a3c;
   --cream:#f3ead2; --gold:#e3b23c; --blush:#d98a7a; --sky:#9fc4d6; --leaf:#7f9a55;
   --serif:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
   --upright:"Cormorant Upright","Cormorant Garamond",Georgia,serif;
-  --display:"Yatra One","Cormorant Garamond",Georgia,serif;
+  --display:"Samarkan","Yatra One","Cormorant Garamond",Georgia,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
