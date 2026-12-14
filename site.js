@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var WHATSAPP = "919020452927";              // host's number, country code first, digits only
+  var SHEET_URL = "";                         // Google Apps Script web-app URL; when set, replies are saved to the Google Sheet instead of WhatsApp
   var WEDDING = Date.parse("2027-01-17T17:00:00+05:30");
   var root = document.documentElement;
   var $ = function (s) { return document.querySelector(s); };
@@ -91,18 +92,36 @@
     var yes = f.attendance === "yes";
     $("#done-title").textContent = yes ? "We can’t wait to see you." : "You’ll be with us in spirit.";
     $("#done-text").textContent = "Thank you, " + f.name + ". Your reply" + (yes ? " for " + f.guests + (f.guests === 1 ? " guest" : " guests") : "") +
-      " is ready in WhatsApp — press send there to let the hosts know.";
-    $("#done-wa").href = link(f);
+      (SHEET_URL ? " has reached the hosts." : " is ready in WhatsApp — press send there to let the hosts know.");
+    $("#done-eyebrow").textContent = SHEET_URL ? "REPLY RECEIVED" : "ONE LAST STEP";
+    $("#done-wa").hidden = !!SHEET_URL;
+    if (!SHEET_URL) $("#done-wa").href = link(f);
     $("#done-cal").hidden = !yes;
     form.hidden = true; done.hidden = false;
   }
+  var sendBtn = form.querySelector("[type=submit]"), errBox = $("#rsvp-error"), sending = false;
+  if (SHEET_URL) $(".privacy-note").textContent = "Your reply goes straight to the hosts.";
+  function replyId() {
+    var id = store.get("jr-id");
+    if (!id) { id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); store.set("jr-id", id); }
+    return id;
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (form.elements.website.value) return;             // spam trap
+    if (form.elements.website.value || sending) return;   // spam trap / double tap
     var f = read();
-    store.set("jr-reply", JSON.stringify({ form: f }));
-    window.open(link(f), "_blank", "noopener");
-    showDone(f);
+    if (!SHEET_URL) {                                     // not connected to a sheet yet: send by WhatsApp
+      store.set("jr-reply", JSON.stringify({ form: f }));
+      window.open(link(f), "_blank", "noopener");
+      showDone(f);
+      return;
+    }
+    sending = true; sendBtn.disabled = true; sendBtn.textContent = "Sending…"; errBox.hidden = true;
+    fetch(SHEET_URL, { method: "POST", body: JSON.stringify({ id: replyId(), name: f.name, attendance: f.attendance, guests: f.guests, message: f.message }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r || !r.ok) throw new Error("not saved"); store.set("jr-reply", JSON.stringify({ form: f })); showDone(f); })
+      .catch(function () { errBox.hidden = false; })
+      .then(function () { sending = false; sendBtn.disabled = false; sendBtn.textContent = "Send my RSVP"; });
   });
   $("#done-change").addEventListener("click", function () { done.hidden = true; form.hidden = false; form.elements.name.focus(); });
   try { var prev = JSON.parse(store.get("jr-reply") || "null"); if (prev && prev.form) { fill(prev.form); showDone(prev.form); } } catch (e) {}
