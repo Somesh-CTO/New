@@ -46,22 +46,11 @@ html{font-synthesis:none}
 body{font-size:1.08rem}
 em,i,.closing-line,.countdown-section h2,.wordmark span{font-style:normal}
 button,input,select,textarea{font-family:inherit}
-/* Dark green textured background on every section (cards stay cream) */
-.invitation-section,.couple-section,.celebration-section,.details-section,.rsvp-section{background:var(--green);color:var(--cream);position:relative;isolation:isolate;border-top:1px solid #f6f0df14}
-.invitation-section:before,.couple-section:before,.celebration-section:before,.details-section:before,.rsvp-section:after{content:"";position:absolute;inset:0;z-index:-2;opacity:.16;pointer-events:none;
-  background:radial-gradient(at 50% 30%,#3b574241,#0000 65%),url(art/olive.webp) 50% 27%/max(150%,900px)}
-.couple-section:before,.details-section:before{background-position:50% 30%,30% 70%}
-.celebration-section:before{background-position:50% 30%,80% 50%}
-.gold-botanicals{opacity:.2;z-index:-1}
-.invitation-content .eyebrow,.couple-heading .eyebrow,.celebration-heading .eyebrow,.details-section .eyebrow,.bismillah{color:var(--gold)}
-.invitation-section .ornament,.couple-section .ornament{color:var(--gold)}
-.invitation-section .ornament span,.couple-section .ornament span{background:linear-gradient(90deg,#0000,var(--gold))}
-.family span,.invite-line,.celebration-heading>p:not(.eyebrow){color:#cfd6c4}
-.faq-list details,.faq-list details:first-child{border-color:#f6f0df30}
-.faq-list p{color:#d5ddcd}.faq-list a{color:var(--gold)}
-.photo img{box-shadow:0 18px 34px #0006}
-.photo:before{border-color:var(--gold)}
-.gallery-arrow{background:var(--green);color:var(--cream);border-color:var(--gold)}
-.gallery-arrow:hover{background:var(--cream);color:var(--green)}
-.gallery-dots i{background:var(--gold)}
-.event-card{color:var(--ink);box-shadow:12px 12px #0003}
+/* Countdown band: dark green texture instead of olive */
+.countdown-section{background:var(--green)}
+.countdown-section:before{opacity:1;background:url(art/green-texture.jpg) center/cover no-repeat}
+/* Breaker between the invitation and the couple: feet painting on a sliding lotus strip */
+.breaker{position:relative;isolation:isolate;overflow:hidden;background:var(--green);padding:0 0 0;line-height:0;text-align:center}
+.breaker:before{content:"";position:absolute;inset:0;z-index:-1;opacity:1;background:url(art/green-texture.jpg) center/cover no-repeat}
+.breaker-feet{display:block;width:min(100%,1100px);min-width:560px;height:auto;margin:0 auto;position:relative;left:50%;transform:translateX(-50%)}
+.breaker-strip{display:block;height:clamp(44px,7vw,72px);margin-top:-6px;position:relative;background:url(art/frieze.jpg) 0 0/auto 100% repeat-x;border-block:2px solid var(--gold);box-shadow:0 -10px 24px #0004}

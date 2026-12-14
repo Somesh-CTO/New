@@ -19,8 +19,8 @@
   // Motion on/off and scroll parallax
   var saved = store.get("jr-motion");
   var motion = saved ? saved === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var toggle = $(".motion-toggle"), raf = 0;
-  function onScroll() { raf = raf || requestAnimationFrame(function () { root.style.setProperty("--scroll", Math.min(window.scrollY, 1000)); raf = 0; }); }
+  var toggle = $(".motion-toggle"), raf = 0, strip = document.querySelector(".breaker-strip");
+  function onScroll() { raf = raf || requestAnimationFrame(function () { root.style.setProperty("--scroll", Math.min(window.scrollY, 1000)); if (strip) strip.style.backgroundPositionX = Math.round(window.scrollY * 0.35) + "px"; raf = 0; }); }
   function applyMotion() {
     root.dataset.motion = motion ? "on" : "off";
     toggle.textContent = motion ? "Pause animation" : "Play animation";
