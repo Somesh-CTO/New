@@ -129,3 +129,12 @@ footer img{width:62px;height:auto}
 .swatches li:nth-child(2){animation-delay:.12s!important}.swatches li:nth-child(3){animation-delay:.24s!important}.swatches li:nth-child(4){animation-delay:.36s!important}.swatches li:nth-child(5){animation-delay:.48s!important}
 @media (max-width:820px){.dress{padding:65px 18px 70px}.dress-groups{grid-template-columns:1fr;gap:38px}.dress-rule{flex-direction:row;justify-content:center}.dress-rule i{flex:0 0 70px;height:1px;background:linear-gradient(90deg,#0000,#b9965a)}.dress-rule i:last-child{background:linear-gradient(270deg,#0000,#b9965a)}.swatches span{font-size:.58rem;letter-spacing:.05em}.dress-group h3{font-size:2.6rem}}
 @media (max-width:820px){.swatches li{flex-basis:58px}.swatches i{outline-offset:3px}}
+/* paisley pattern behind the evening, RSVP and footer; dance painting in the RSVP intro */
+.evening{background:linear-gradient(#32101acc,#32101ab8),url(paisley.jpg) center/cover}
+.rsvp{background:linear-gradient(#4a1424a6,#4a14248c),url(paisley.jpg) center/cover}
+footer{background:linear-gradient(#2a0d16d9,#2a0d16d9),url(paisley.jpg) center/cover}
+.facts>div{background:#2a0b14b3;backdrop-filter:blur(2px)}
+.dance{margin:0 0 38px;position:relative;width:min(100%,400px)}
+.dance img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;border-radius:999px 999px 0 0;box-shadow:0 18px 40px #0007}
+.dance:before{content:"";position:absolute;inset:-10px -10px 0;border:1px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+@media (max-width:820px){.dance{margin:0 auto 34px;width:min(78%,320px)}}
