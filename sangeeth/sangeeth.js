@@ -30,6 +30,41 @@
   }
   if (!still) { window.addEventListener("scroll", function () { raf = raf || requestAnimationFrame(frame); }, { passive: true }); frame(); }
 
+  // Background music: the button appears only if music/bgm.mp3 exists. Browsers do not allow sound before a tap,
+  // so the music starts with the guest's first tap on the page and the button plays / pauses it.
+  var musicBtn = $(".music-toggle"), MUSIC = "music/bgm.mp3", audio = null, fade = 0;
+  function setMusicUi(on) { musicBtn.classList.toggle("playing", on); musicBtn.setAttribute("aria-pressed", on); musicBtn.setAttribute("aria-label", on ? "Pause music" : "Play music"); }
+  var GESTURES = ["pointerup", "touchend", "click", "keydown"], userPaused = false;
+  function playMusic() {
+    if (!audio.paused) return;
+    audio.volume = 0;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { setMusicUi(false); });   // blocked until the guest touches the page
+    clearInterval(fade);
+    fade = setInterval(function () { audio.volume = Math.min(0.7, audio.volume + 0.035); if (audio.volume >= 0.7) clearInterval(fade); }, 80);
+  }
+  // Keep trying on every touch / click / key until the browser lets the music start
+  function onGesture(e) {
+    if (userPaused || !audio.paused) return stopWaiting();
+    if (e.target.closest && e.target.closest(".music-toggle")) return;
+    playMusic();
+  }
+  function stopWaiting() { GESTURES.forEach(function (g) { document.removeEventListener(g, onGesture, true); }); }
+  fetch(MUSIC, { method: "HEAD" }).then(function (r) {
+    if (!r.ok) return;
+    audio = new Audio(MUSIC); audio.loop = true; audio.preload = "auto";
+    audio.addEventListener("play", function () { setMusicUi(true); });
+    audio.addEventListener("pause", function () { setMusicUi(false); });
+    musicBtn.hidden = false;
+    audio.addEventListener("playing", stopWaiting);
+    musicBtn.addEventListener("click", function () { if (audio.paused) { userPaused = false; playMusic(); } else { userPaused = true; clearInterval(fade); audio.pause(); } });
+    GESTURES.forEach(function (g) { document.addEventListener(g, onGesture, true); });
+    playMusic();                                                      // try straight away; works where the browser allows it
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { if (!audio.paused) audio.pause(); } else if (!userPaused) playMusic();
+    });
+  }).catch(function () {});
+
   // RSVP → Google Sheet
   var form = $("#form"), done = $("#done"), countField = $("#count-field"), btn = form.querySelector("[type=submit]"), err = $("#error"), sending = false;
   function sync() { countField.hidden = form.elements.attendance.value !== "yes"; }
