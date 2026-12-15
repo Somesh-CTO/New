@@ -23,7 +23,7 @@
   function frame() {
     var target = window.scrollY, d = target - cur;
     cur = Math.abs(d) < 0.3 ? target : cur + d * 0.14;
-    var tw = strip.clientHeight * 638 / 96;
+    var tw = strip.clientHeight * 481 / 269;
     strip.style.setProperty("--tw", tw + "px");
     strip.style.setProperty("--x", (((cur * 0.35) % tw) + tw) % tw + "px");
     raf = cur === target ? 0 : requestAnimationFrame(frame);

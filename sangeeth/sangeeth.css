@@ -105,3 +105,6 @@ footer img{width:62px;height:auto}
 .stage{max-width:none;margin-inline:-18px}
 .disco{margin-left:-14px}
 .gramophone{margin-right:6px}
+/* embroidered red strip instead of the lotus border */
+.strip{height:clamp(54px,8vw,84px);border-block:0}
+.strip:before{background-image:url(strip.jpg)}
