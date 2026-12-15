@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Sangeeth · Jisha &amp; Razi</title>
+<meta name="description" content="Join us for the sangeeth of Jisha and Razi — an evening of music, dance and laughter."/>
+<meta name="theme-color" content="#4a1424"/>
+<link rel="icon" href="../favicon.svg"/>
+<link rel="preload" href="../fonts/samarkan.ttf" as="font" type="font/ttf" crossorigin/>
+<link rel="stylesheet" href="sangeeth.css?v=1"/>
+</head>
+<body>
+<main>
+<section class="cover" aria-labelledby="title">
+  <div class="toran" aria-hidden="true"></div>
+  <i class="flower l" aria-hidden="true"></i><i class="flower r" aria-hidden="true"></i>
+  <div class="arch">
+    <svg class="arch-line" viewBox="0 0 400 640" preserveAspectRatio="none" aria-hidden="true"><path d="M2,640 V118 H48 A152,116 0 0 1 352,118 H398 V640"/></svg>
+    <div class="arch-copy">
+      <p class="eyebrow rise">JOIN US FOR THE</p>
+      <h1 id="title" class="samarkan title rise">sangeeth</h1>
+      <div class="ornament rise" aria-hidden="true"><span></span>✦<span></span></div>
+      <p class="of rise">of</p>
+      <p class="names lockup rise"><span class="ln">Jisha</span><span class="and-swash" role="img" aria-label="and"></span><span class="ln">Razi</span></p>
+      <p class="tagline rise">An evening of music,<br/>dance and laughter.</p>
+    </div>
+  </div>
+  <img class="monogram rise" src="../art/monogram-white.png" width="500" height="561" alt=""/>
+</section>
+<i class="strip" aria-hidden="true"></i>
+
+<section class="evening" aria-labelledby="evening-title">
+  <div class="heading" data-reveal>
+    <p class="eyebrow">THE EVENING</p>
+    <h2 id="evening-title">Sing, dance,<br/>celebrate with us.</h2>
+    <div class="ornament" aria-hidden="true"><span></span>✦<span></span></div>
+  </div>
+  <div class="facts" data-reveal>
+    <div><h3 class="samarkan">date</h3><p id="ev-date">To be announced</p></div>
+    <div><h3 class="samarkan">time</h3><p id="ev-time">To be announced</p></div>
+    <div><h3 class="samarkan">venue</h3><p id="ev-venue">To be announced</p></div>
+  </div>
+  <a class="button gold" id="ev-map" href="#" target="_blank" rel="noopener" hidden>Find the venue</a>
+</section>
+
+<section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
+  <div class="rsvp-intro" data-reveal>
+    <p class="eyebrow">SAVE YOUR SPOT ON THE DANCE FLOOR</p>
+    <h2 id="rsvp-title">Will you join<br/>the celebration?</h2>
+    <div class="ornament" aria-hidden="true"><span></span>✦<span></span></div>
+  </div>
+  <div class="panel" data-reveal>
+    <div id="done" role="status" hidden>
+      <span class="star" aria-hidden="true">✦</span>
+      <p class="eyebrow">REPLY RECEIVED</p>
+      <h3 id="done-title"></h3>
+      <p id="done-text"></p>
+      <button class="link" id="done-change" type="button">Change my reply</button>
+    </div>
+    <form id="form">
+      <h3>Kindly RSVP</h3>
+      <p class="note">One reply for you and your party.</p>
+      <label for="name">Your full name <span>*</span></label>
+      <input id="name" name="name" autocomplete="name" required minlength="2" maxlength="80" placeholder="Name as on your invitation"/>
+      <fieldset><legend>Will you be joining us? <span>*</span></legend>
+        <label class="radio"><input type="radio" name="attendance" value="yes" checked/> Joyfully accept</label>
+        <label class="radio"><input type="radio" name="attendance" value="no"/> Regretfully decline</label>
+      </fieldset>
+      <div id="count-field"><label for="guests">Guests in your party, including you <span>*</span></label>
+        <select id="guests" name="guests"><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option></select></div>
+      <label for="message">A little note for the couple <small>(optional)</small></label>
+      <textarea id="message" name="message" rows="4" maxlength="500" placeholder="A wish, or a song you want on the playlist…"></textarea>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+      <p class="error" id="error" role="alert" hidden>Sorry, your reply could not be sent. Please check your connection and try again.</p>
+      <button class="button wine" type="submit">Send my RSVP</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <img src="../art/monogram-white.png" width="500" height="561" alt="Jisha and Razi monogram"/>
+  <p class="names lockup small"><span class="ln">Jisha</span><span class="and-swash" role="img" aria-label="and"></span><span class="ln">Razi</span></p>
+  <p class="foot-line">We can’t wait to celebrate with you.</p>
+  <a class="foot-link" href="../">View the wedding invitation</a>
+</footer>
+<script src="sangeeth.js?v=1"></script>
+</body>
+</html>

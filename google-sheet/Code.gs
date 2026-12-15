@@ -9,10 +9,15 @@ function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
     var name = clean(d.name), id = clean(d.id);
-    if (!name || d.website) return reply({ ok: false });            // empty or spam
+    if (!name || (d.website && d.event !== "sangeeth")) return reply({ ok: false });            // empty or spam
     var yes = d.attendance === "yes";
     var guests = yes ? Math.min(Math.max(parseInt(d.guests, 10) || 1, 1), 20) : 0;
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+    var book = SpreadsheetApp.getActiveSpreadsheet(), sheet;
+    if (d.event === "sangeeth") {                                    // sangeeth replies go to their own tab
+      sheet = book.getSheetByName("Sangeeth") || book.insertSheet("Sangeeth");
+    } else {
+      sheet = book.getSheets()[0];
+    }
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(["Last updated", "Name", "Attending", "Guests", "Note", "Reply ID"]);
       sheet.setFrozenRows(1);
