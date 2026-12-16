@@ -1,5 +1,5 @@
-@font-face{font-family:"Goudy Bookletter 1911";src:url(../fonts/goudy-bookletter-1911.ttf) format("truetype");font-display:swap}
-@font-face{font-family:"Samarkan";src:url(../fonts/samarkan.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Goudy Bookletter 1911";src:url(../wedding/fonts/goudy-bookletter-1911.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Samarkan";src:url(../wedding/fonts/samarkan.ttf) format("truetype");font-display:swap}
 :root{--wine:#4a1424;--deep:#32101a;--marigold:#e3a53c;--gold:#d9bf80;--cream:#f6f0df;--ink:#3a1420;--serif:"Goudy Bookletter 1911",Georgia,serif}
 *{box-sizing:border-box}
 html{font-synthesis:none;-webkit-text-size-adjust:100%}
@@ -21,7 +21,7 @@ h2{font-size:clamp(2.4rem,4.6vw,3.8rem)}
 .lockup{display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;position:relative;line-height:1;text-transform:lowercase;padding:0 .38em;margin:0 auto;font-family:"Samarkan",var(--serif)}
 .lockup>.ln{display:block;line-height:1;white-space:nowrap}
 .lockup>.ln:last-child{margin-top:.674em}
-.lockup>.and-swash{position:absolute;left:50%;top:.475em;width:2.655em;aspect-ratio:1154/750;transform:translateX(calc(-50% - .04em));background:currentColor;-webkit-mask:url(../art/and-swash.png) center/100% 100% no-repeat;mask:url(../art/and-swash.png) center/100% 100% no-repeat}
+.lockup>.and-swash{position:absolute;left:50%;top:.475em;width:2.655em;aspect-ratio:1154/750;transform:translateX(calc(-50% - .04em));background:currentColor;-webkit-mask:url(../wedding/art/and-swash.png) center/100% 100% no-repeat;mask:url(../wedding/art/and-swash.png) center/100% 100% no-repeat}
 
 /* cover */
 .cover{position:relative;background:var(--cream) radial-gradient(120% 70% at 50% 0,#fff8e6,#0000 70%);color:var(--wine);text-align:center;overflow:hidden;padding:0 18px}
@@ -55,7 +55,7 @@ h2{font-size:clamp(2.4rem,4.6vw,3.8rem)}
 
 /* lotus strip */
 .strip{display:block;position:relative;height:clamp(44px,7vw,72px);overflow:hidden;border-block:2px solid var(--gold);z-index:2}
-.strip:before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--tw,480px)*-1);right:0;background:url(../art/frieze.jpg) 0 0/auto 100% repeat-x;transform:translate3d(var(--x,0px),0,0);will-change:transform}
+.strip:before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--tw,480px)*-1);right:0;background:url(../wedding/art/frieze.jpg) 0 0/auto 100% repeat-x;transform:translate3d(var(--x,0px),0,0);will-change:transform}
 
 /* the evening */
 .evening{background:var(--deep);color:var(--cream);text-align:center;padding:95px 22px 100px}
