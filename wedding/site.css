@@ -176,3 +176,17 @@ button,input,select,textarea{font-family:inherit}
 [data-motion=off] .mirror-glass img{transform:none;transition:opacity 1.8s ease}
 @media (prefers-reduced-motion:reduce){.mirror-glass img{transform:none;transition:opacity 1.8s ease}}
 @media (max-width:700px){.couple-section{padding:0}.couple-heading{top:calc(var(--mh)*.075)}}
+/* Save the date: dark green texture, centred, with the card as an arch */
+.celebration-section{display:block;background:var(--green) url(art/green-texture.jpg) center/cover no-repeat;border-top:0;padding:100px 24px 110px;text-align:center;color:var(--cream)}
+.celebration-heading{text-align:center}
+.celebration-heading .eyebrow{color:var(--gold)}
+.celebration-heading h2,.celebration-heading h2 em{color:var(--cream)}
+.celebration-heading>p:not(.eyebrow){color:#d9d6bf}
+.calendar-link{color:var(--gold);margin-top:26px}
+.calendar-link svg{stroke:currentColor}
+.event-card{width:100%;max-width:470px;margin:64px auto 0;padding:120px 30px 50px;color:var(--ink);background:#f7f1df;border:1px solid var(--gold);border-radius:999px 999px 0 0;box-shadow:0 0 0 7px #193e34,0 0 0 8px #cfb77b99,0 26px 44px #0006}
+.event-card:before{inset:9px;border:1px solid #cdb67c;border-radius:999px 999px 0 0}
+.event-card:after{content:"✦";position:absolute;top:52px;left:0;right:0;color:#b39a58;font-size:1.3rem;line-height:1}
+.event-flower{background:#f7f1df;border-radius:50%}
+@media (max-width:700px){.celebration-section{padding:72px 20px 84px}.event-card{margin-top:48px;padding:96px 22px 44px}.event-card:after{top:44px}}
+.event-flower{left:50%;transform:translateX(-50%)}
