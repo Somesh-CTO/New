@@ -66,14 +66,12 @@
   }).catch(function () {});
 
   // RSVP → Google Sheet
-  var form = $("#form"), done = $("#done"), countField = $("#count-field"), btn = form.querySelector("[type=submit]"), err = $("#error"), sending = false;
-  function sync() { countField.hidden = form.elements.attendance.value !== "yes"; }
-  form.querySelectorAll("[name=attendance]").forEach(function (r) { r.addEventListener("change", sync); });
-  function read() { return { name: form.elements.name.value.trim(), attendance: form.elements.attendance.value, guests: Number(form.elements.guests.value) || 1, message: form.elements.message.value.trim() }; }
+  var form = $("#form"), done = $("#done"), btn = form.querySelector("[type=submit]"), err = $("#error"), sending = false;
+  function read() { return { name: form.elements.name.value.trim(), attendance: form.elements.attendance.value, guests: 1, message: form.elements.message.value.trim() }; }
   function showDone(f) {
     var yes = f.attendance === "yes";
     $("#done-title").textContent = yes ? "See you on the dance floor." : "You’ll be missed.";
-    $("#done-text").textContent = "Thank you, " + f.name + ". Your reply" + (yes ? " for " + f.guests + (f.guests === 1 ? " guest" : " guests") : "") + " has reached the hosts.";
+    $("#done-text").textContent = "Thank you, " + f.name + ". Your reply has reached the hosts.";
     form.hidden = true; done.hidden = false;
   }
   function replyId() {
@@ -95,7 +93,6 @@
   $("#done-change").addEventListener("click", function () { done.hidden = true; form.hidden = false; form.elements.name.focus(); });
   try {
     var prev = JSON.parse(store.get("jr-sangeeth-reply") || "null");
-    if (prev) { form.elements.name.value = prev.name || ""; form.elements.attendance.value = prev.attendance || "yes"; form.elements.guests.value = prev.guests || 1; form.elements.message.value = prev.message || ""; showDone(prev); }
+    if (prev) { form.elements.name.value = prev.name || ""; form.elements.attendance.value = prev.attendance || "yes"; form.elements.message.value = prev.message || ""; showDone(prev); }
   } catch (e) {}
-  sync();
 })();
