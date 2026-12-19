@@ -197,3 +197,7 @@ button,input,select,textarea{font-family:inherit}
 .event-date span:last-child{text-align:left;line-height:1.7}
 /* Feet artwork: centred at every width, with the gap between the two figures on the centre line */
 .breaker-feet{--fw:max(560px,min(100%,1100px));max-width:none;width:var(--fw);min-width:0;left:auto;margin:0 0 0 calc(50% - var(--fw)/2);transform:translateX(4%)}
+/* Invitation: smaller headline; host's name the same size as the line under it */
+.invitation-content h2{font-size:clamp(2rem,3.1vw,3rem);line-height:1.15;margin:26px 0 36px}
+.invitation-section .family{font-size:1.2rem;color:#f1e9d2}
+@media (max-width:700px){.invitation-section .family{font-size:1.05rem}}
