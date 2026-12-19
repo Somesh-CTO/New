@@ -157,3 +157,4 @@ footer{background:linear-gradient(#2a0d16d9,#2a0d16d9),url(paisley.jpg) center/c
 @media (prefers-reduced-motion:reduce){.locate .pin svg{animation:none}}
 form fieldset{margin-top:22px}
 @media (max-width:480px){.locate{padding-right:20px;gap:13px}.locate-text small{letter-spacing:.06em;font-size:.7rem;white-space:nowrap}}
+@media (max-width:480px){.locate-text b{font-size:1.12rem}}
