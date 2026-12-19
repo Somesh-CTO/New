@@ -1,4 +1,4 @@
-/* Sangeeth invitation — Jisha & Razi. Replies are saved to the hosts' Google Sheet (tab "Sangeeth"). */
+/* Sangeet invitation — Jisha & Razi. Replies are saved to the hosts' Google Sheet (tab "Sangeeth"). */
 (function () {
   "use strict";
   var SHEET_URL = "https://script.google.com/macros/s/AKfycbwgzyePaNB5VrWQQSQIQWaXPcv1q90tUgGRJDj4ZJ__c5UFuOWY1STKxEQdjnCxKt0E/exec";

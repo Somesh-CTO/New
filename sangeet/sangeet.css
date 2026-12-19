@@ -146,3 +146,12 @@ footer{background:linear-gradient(#2a0d16d9,#2a0d16d9),url(paisley.jpg) center/c
 .music-toggle .i-bars i:nth-child(2){animation-delay:-.3s}.music-toggle .i-bars i:nth-child(3){animation-delay:-.6s}.music-toggle .i-bars i:nth-child(4){animation-delay:-.15s}
 .music-toggle.playing svg{display:none}.music-toggle.playing .i-bars{display:flex}
 @keyframes music-bar{0%{transform:scaleY(.25)}to{transform:scaleY(1)}}
+/* Location button with pin */
+.locate{display:inline-flex;align-items:center;gap:16px;margin-top:46px;padding:10px 30px 10px 10px;border:1px solid var(--gold);border-radius:999px;background:#2a0b14b3;color:var(--cream);text-decoration:none;text-align:left;transition:background .3s,transform .3s}
+.locate:hover,.locate:focus-visible{background:#4a1424;transform:translateY(-2px)}
+.locate .pin{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--marigold);color:var(--deep)}
+.locate .pin svg{animation:pin-bob 2.4s ease-in-out infinite}
+.locate-text b{display:block;font-weight:400;font-size:1.25rem;line-height:1.2}
+.locate-text small{display:block;margin-top:3px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+@keyframes pin-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.locate .pin svg{animation:none}}
