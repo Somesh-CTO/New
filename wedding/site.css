@@ -162,3 +162,15 @@ button,input,select,textarea{font-family:inherit}
 [data-motion=off] .locate .pin svg{animation:none}
 @media (prefers-reduced-motion:reduce){.locate .pin svg{animation:none}}
 .locate .pin svg{width:28px;height:28px}
+/* Meet the bride and groom: photos play inside the mirror */
+.couple-section{background:#2a2412;border-top:0;padding:90px 0 0;color:var(--cream)}
+.couple-section h2,.couple-section h2 em{color:#f6f0df}
+.mirror{--mw:min(150vw,780px);position:relative;width:var(--mw);margin:-10px 0 0 calc(50% - var(--mw)/2);line-height:0}
+.mirror-frame{position:relative;display:block;width:100%;height:auto;pointer-events:none}
+.mirror-glass{position:absolute;left:27%;top:25%;width:46.3%;height:58.6%;border-radius:50%;overflow:hidden;background:#17130a}
+.mirror-glass img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:0;transform:scale(1.07);transition:opacity 1.8s ease,transform 6.5s ease-out}
+.mirror-glass img.on{opacity:1;transform:none}
+.mirror-glass:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#0000 52%,#14100799 100%);pointer-events:none}
+[data-motion=off] .mirror-glass img{transform:none;transition:opacity 1.8s ease}
+@media (prefers-reduced-motion:reduce){.mirror-glass img{transform:none;transition:opacity 1.8s ease}}
+@media (max-width:700px){.couple-section{padding:64px 0 0}}

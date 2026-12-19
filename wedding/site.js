@@ -57,15 +57,16 @@
   }
   tick(); setInterval(tick, 1000);
 
-  // Couple photos: one continuous looping strip (the set is duplicated so the loop has no visible join)
-  var track = $("#gallery-track"), strip = document.createElement("div");
-  strip.className = "gallery-strip";
-  while (track.firstChild) strip.appendChild(track.firstChild);
-  Array.prototype.slice.call(strip.children).forEach(function (p) {
-    var c = p.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.querySelector("img").alt = ""; strip.appendChild(c);
-  });
-  strip.querySelectorAll("img").forEach(function (im) { im.loading = "eager"; });
-  track.appendChild(strip);
+  // Couple photos: they fade one into the next inside the mirror
+  var shots = document.querySelectorAll("#mirror-glass img"), shot = 0;
+  if (shots.length > 1) setInterval(function () {
+    if (document.hidden) return;
+    var next = shots[(shot + 1) % shots.length];
+    next.loading = "eager";
+    if (!next.complete) return;                                     // wait until the next photo has loaded
+    shots[shot].classList.remove("on"); next.classList.add("on"); shot = (shot + 1) % shots.length;
+    shots[(shot + 1) % shots.length].loading = "eager";
+  }, 4200);
 
   // Background music: the button appears only if music/bgm.mp3 exists. Browsers do not allow sound before a tap,
   // so the music starts with the guest's first tap on the page and the button plays / pauses it.
