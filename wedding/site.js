@@ -107,32 +107,30 @@
   }).catch(function () {});
 
   // RSVP → WhatsApp
-  var form = $("#rsvp-form"), done = $("#rsvp-done"), countField = $("#count-field");
+  var form = $("#rsvp-form"), done = $("#rsvp-done");
   function attending() { return form.elements.attendance.value === "yes"; }
   function syncChoice() {
     form.querySelectorAll(".radio-options label").forEach(function (l) { l.classList.toggle("selected", l.querySelector("input").checked); });
-    countField.hidden = !attending();
   }
   form.querySelectorAll("[name=attendance]").forEach(function (r) { r.addEventListener("change", syncChoice); });
   function read() {
-    return { name: form.elements.name.value.trim(), attendance: form.elements.attendance.value, guests: Number(form.elements.guests.value) || 1, message: form.elements.message.value.trim() };
+    return { name: form.elements.name.value.trim(), attendance: form.elements.attendance.value, guests: 1, message: form.elements.message.value.trim() };
   }
   function fill(f) {
     form.elements.name.value = f.name || ""; form.elements.attendance.value = f.attendance || "yes";
-    form.elements.guests.value = f.guests || 1; form.elements.message.value = f.message || ""; syncChoice();
+    form.elements.message.value = f.message || ""; syncChoice();
   }
   function link(f) {
     var yes = f.attendance === "yes";
     var lines = ["RSVP — Jisha & Razi, 17 January 2027", "Name: " + f.name,
       yes ? "Joyfully accepts" : "Regretfully declines"];
-    if (yes) lines.push("Guests: " + f.guests);
     if (f.message) lines.push("Note: " + f.message);
     return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
   }
   function showDone(f) {
     var yes = f.attendance === "yes";
     $("#done-title").textContent = yes ? "We can’t wait to see you." : "You’ll be with us in spirit.";
-    $("#done-text").textContent = "Thank you, " + f.name + ". Your reply" + (yes ? " for " + f.guests + (f.guests === 1 ? " guest" : " guests") : "") +
+    $("#done-text").textContent = "Thank you, " + f.name + ". Your reply" +
       (SHEET_URL ? " has reached the hosts." : " is ready in WhatsApp — press send there to let the hosts know.");
     $("#done-eyebrow").textContent = SHEET_URL ? "REPLY RECEIVED" : "ONE LAST STEP";
     $("#done-wa").hidden = !!SHEET_URL;
