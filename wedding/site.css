@@ -195,3 +195,5 @@ button,input,select,textarea{font-family:inherit}
 .event-date span:first-child,.event-date span:last-child{max-width:none}
 .event-date span:first-child{text-align:right}
 .event-date span:last-child{text-align:left;line-height:1.7}
+/* Feet artwork: centred at every width, with the gap between the two figures on the centre line */
+.breaker-feet{--fw:max(560px,min(100%,1100px));max-width:none;width:var(--fw);min-width:0;left:auto;margin:0 0 0 calc(50% - var(--fw)/2);transform:translateX(4%)}
