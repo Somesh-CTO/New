@@ -12,9 +12,8 @@
   };
 
   // Motion on/off and scroll parallax
-  var saved = store.get("jr-motion");
-  var motion = saved ? saved === "on" : !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var toggle = $(".motion-toggle"), raf = 0, strips = document.querySelectorAll(".breaker-strip"), portrait = $(".cover-portrait");
+  var motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var raf = 0, strips = document.querySelectorAll(".breaker-strip"), portrait = $(".cover-portrait");
   // Scroll-linked motion eases towards the scroll position instead of jumping to it, and only moves GPU layers
   var cur = window.scrollY, lastP = -1;
   function frame() {
@@ -32,12 +31,9 @@
   function onScroll() { raf = raf || requestAnimationFrame(frame); }
   function applyMotion() {
     root.dataset.motion = motion ? "on" : "off";
-    toggle.textContent = motion ? "Pause animation" : "Play animation";
-    toggle.setAttribute("aria-pressed", !motion);
     window.removeEventListener("scroll", onScroll);
     if (motion) { window.addEventListener("scroll", onScroll, { passive: true }); onScroll(); }
   }
-  toggle.addEventListener("click", function () { motion = !motion; store.set("jr-motion", motion ? "on" : "off"); applyMotion(); });
   applyMotion();
 
   // Reveal on scroll
